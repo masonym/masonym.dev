@@ -134,10 +134,7 @@
    "perClass": true,
    "grade": 1,
    "weight": 4,
-   "icon": "/quanah/skills/80012984.png",
-   "before": {
-    "text": "Consumes wind energy to summon gusts for 10 sec.\nMax Enemies Hit: 15, Gust Damage: {{d3}}%, Number of Attacks: 2 per gust summoned.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012984.png"
   },
   {
    "id": "80012987",
@@ -148,10 +145,7 @@
    "perClass": true,
    "grade": 1,
    "weight": 4,
-   "icon": "/quanah/skills/80012987.png",
-   "before": {
-    "text": "Duration: 15 sec. Using an attacking skill during the duration throws throwing stars in 4 directions at once that attack up to 4 enemies for {{damage}}% damage.\nCan be activated up to 25 times. Excludes certain attacking skills.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012987.png"
   },
   {
    "id": "80012993",
@@ -162,10 +156,7 @@
    "perClass": true,
    "grade": 1,
    "weight": 4,
-   "icon": "/quanah/skills/80012993.png",
-   "before": {
-    "text": "Duration: 26 sec, Max Enemies Hit: 12, Damage: {{damage}}%, Number of Attacks: {{attackCount}}\nInstead of using a normal attack, every 3 seconds a roar will activate to deal {{d2}}% damage 4 times.\nAll attacks have a 3 sec cooldown.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012993.png"
   },
   {
    "id": "80012995",
@@ -176,10 +167,7 @@
    "perClass": true,
    "grade": 1,
    "weight": 4,
-   "icon": "/quanah/skills/80012995.png",
-   "before": {
-    "text": "Max Enemies Hit: 12\n[Beta Link]\n1st Hit: Deals {{d2}}% 8 times\n2nd Hit: Deals {{d3}}% damage 12 times\n3rd Hit: Deals {{d4}}% damage 13 times\n[Alpha Link]\n1st Hit: Deals {{d5}}% damage 8 times\n2nd Hit: Deals {{d6}}% damage 12 times,\n3rd Hit: Deals {{d7}}% damage 13 times\n[Joint Attack]: Triggers 3 explosions that deal {{d8}}% damage 15 times.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012995.png"
   },
   {
    "id": "80013014",
@@ -190,22 +178,21 @@
    "perClass": true,
    "grade": 1,
    "weight": 4,
-   "icon": "/quanah/skills/80013014.png",
-   "before": {
-    "text": "Duration: 4 sec, Max Enemies Hit: 10, Damage: {{damage}}%, Number of Consecutive Attacks: {{attackCount}}, Max Attacks: 25. The effect ends immediately once all attacks have been made.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013014.png"
   },
   {
    "id": "80013175",
    "name": "Inspector's Beast's Rage",
    "desc": "Paeon ferociously combats the enemies of the forest, attacking consecutively without mercy.\nUnaffected by attack reflection.",
-   "text": "MP Cost: 1000. Summons Paeon in front of you. Paeon Activations: 25, Max Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Duration: 6 sec, Cooldown: 180 sec",
+   "text": "Summons Paeon in front of you. Paeon Activations: 25, Max Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Duration: 6 sec, Cooldown: 180 sec",
    "maxLevel": 10,
    "perClass": true,
    "grade": 1,
    "weight": 4,
    "icon": "/quanah/skills/80013175.png",
-   "before": {}
+   "before": {
+    "text": "MP Cost: 1000. Summons Paeon in front of you. Paeon Activations: 25, Max Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Duration: 6 sec, Cooldown: 180 sec"
+   }
   },
   {
    "id": "80012969",
@@ -216,10 +203,7 @@
    "perClass": false,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80012969.png",
-   "before": {
-    "text": "Instantly recover 10–100% of Max HP.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012969.png"
   },
   {
    "id": "80012970",
@@ -230,10 +214,7 @@
    "perClass": false,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80012970.png",
-   "before": {
-    "text": "Restores 1–10% of Max HP upon attack for 10 seconds.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012970.png"
   },
   {
    "id": "80012971",
@@ -244,10 +225,7 @@
    "perClass": false,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80012971.png",
-   "before": {
-    "text": "Prevents HP from dropping below 1 for 2–11 seconds.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012971.png"
   },
   {
    "id": "80012979",
@@ -258,10 +236,7 @@
    "perClass": true,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80012979.png",
-   "before": {
-    "text": "Periodically fire a giant rocket. Max Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}\nOnly up to 30 hits can occur against a single enemy.\nYou can prepare and use up to 2 rockets at a time.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012979.png"
   },
   {
    "id": "80013003",
@@ -272,10 +247,7 @@
    "perClass": true,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80013003.png",
-   "before": {
-    "text": "Land spirits appear in the order of Mountain, River, Wind, and Sunlight, shocking enemies with {{damage}}% damage 3 time(s). Number of Attacks: {{attackCount}}, Max Enemies Hit: 10. Afterwards, explodes to deal {{d6}}% damage 15 times. Number of Attacks: 8, Max Enemies Hit: 10.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013003.png"
   },
   {
    "id": "80013012",
@@ -286,10 +258,7 @@
    "perClass": true,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80013012.png",
-   "before": {
-    "text": "Duration: 16 sec, Max Enemies Hit: 12, Damage: {{damage}}%, Number of Attacks: {{attackCount}}\nUpon disappearing, attacks again to deal {{selfDestruction}}% damage 15 times. Max Enemies Hit: 12.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013012.png"
   },
   {
    "id": "80013018",
@@ -300,10 +269,7 @@
    "perClass": true,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80013018.png",
-   "before": {
-    "text": "Duration: 15 sec. Periodically deals {{damage}}% damage {{attackCount}} times. Max Enemies Hit: 12.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013018.png"
   },
   {
    "id": "80013019",
@@ -314,10 +280,7 @@
    "perClass": true,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80013019.png",
-   "before": {
-    "text": "Duration: 30 sec. Periodically creates 2 netherworld passages. The passages remain for 15 sec, and up to 6 can exist on the map.\nNetherworld Lightning: Max Enemies Hit: 8, Damage: {{d2}}%, Number of Attacks: 6, Cooldown: 0.48 sec\nCan be activated up to 50 times. Excludes certain attacking skills.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013019.png"
   },
   {
    "id": "80013022",
@@ -328,10 +291,7 @@
    "perClass": true,
    "grade": 2,
    "weight": 4,
-   "icon": "/quanah/skills/80013022.png",
-   "before": {
-    "text": "Max Duration: 3.5 sec, Enemies Hit: 12, Damage: {{damage}}%, Number of Consecutive Attacks: {{attackCount}}\nWhen this skill lands, it fires an additional explosion that can attack up to 12 enemies with {{d2}}% damage 5 times.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013022.png"
   },
   {
    "id": "80012972",
@@ -342,10 +302,7 @@
    "perClass": true,
    "grade": 3,
    "weight": 4,
-   "icon": "/quanah/skills/80012972.png",
-   "before": {
-    "text": "Duration: 3.5 sec, Max Enemies Hit: 15, Damage: {{damage}}%, Number of Consecutive Attacks: {{attackCount}}, Max Attack Count: 25. When the max attack count is reached, attacks 5 times to deal {{d2}}% damage with a reduced attack interval for 4.5 sec.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012972.png"
   },
   {
    "id": "80012978",
@@ -356,10 +313,7 @@
    "perClass": true,
    "grade": 3,
    "weight": 4,
-   "icon": "/quanah/skills/80012978.png",
-   "before": {
-    "text": "Duration: 12 sec, Max Enemies Hit: 12, Damage: {{damage}}%, Number of Continuous Attacks: {{attackCount}}\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012978.png"
   },
   {
    "id": "80012980",
@@ -370,10 +324,7 @@
    "perClass": true,
    "grade": 3,
    "weight": 4,
-   "icon": "/quanah/skills/80012980.png",
-   "before": {
-    "text": "Invincible during casting and disarmament.\nCreates 8 aether swords that attacks {{attackCount}} times with {{damage}}% damage. Duration: 20 sec.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012980.png"
   },
   {
    "id": "80012990",
@@ -384,10 +335,7 @@
    "perClass": true,
    "grade": 3,
    "weight": 4,
-   "icon": "/quanah/skills/80012990.png",
-   "before": {
-    "text": "Duration: 8 sec, Max Enemies Hit: 12, Damage: {{damage}}%, Number of Continuous Attacks:{{attackCount}}, Max Attacks: 50\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012990.png"
   },
   {
    "id": "80013017",
@@ -398,10 +346,7 @@
    "perClass": true,
    "grade": 3,
    "weight": 4,
-   "icon": "/quanah/skills/80013017.png",
-   "before": {
-    "text": "The Beast strikes 25 times in all. Max Enemies Hit: 12, Damage: {{damage}}%, Number of Attacks: {{attackCount}}\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013017.png"
   },
   {
    "id": "80013031",
@@ -412,10 +357,7 @@
    "perClass": true,
    "grade": 3,
    "weight": 4,
-   "icon": "/quanah/skills/80013031.png",
-   "before": {
-    "text": "By collecting power, periodically attack up to 8 enemies, for {{damage}}% damage, {{attackCount}} time(s)\nThe strike will activate 20 shocks, attacking 15 enemies, for {{d2}}% damage, 14 time(s) per shock.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013031.png"
   },
   {
    "id": "80012981",
@@ -426,10 +368,7 @@
    "perClass": true,
    "grade": 4,
    "weight": 4,
-   "icon": "/quanah/skills/80012981.png",
-   "before": {
-    "text": "Max Enemies Hit: 12, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Slashes: 10\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012981.png"
   },
   {
    "id": "80012989",
@@ -440,10 +379,7 @@
    "perClass": true,
    "grade": 4,
    "weight": 4,
-   "icon": "/quanah/skills/80012989.png",
-   "before": {
-    "text": "Duration: 8.6 sec, Max Enemies Hit: 15, Damage: {{damage}}% Number of Consecutive Attacks: {{attackCount}}\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012989.png"
   },
   {
    "id": "80012991",
@@ -454,10 +390,7 @@
    "perClass": true,
    "grade": 4,
    "weight": 4,
-   "icon": "/quanah/skills/80012991.png",
-   "before": {
-    "text": "Duration: 30 sec. Landing an attacking skill during the duration makes arrows appear that attack up to 10 enemies to deal {{damage}}% {{attackCount}} times.\nCan be activated up to 50 times. Excludes certain attacking skills.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012991.png"
   },
   {
    "id": "80013013",
@@ -468,10 +401,7 @@
    "perClass": true,
    "grade": 4,
    "weight": 4,
-   "icon": "/quanah/skills/80013013.png",
-   "before": {
-    "text": "Duration: 3 sec, Max Enemies Hit: 12, Damage: {{damage}}%, Number of Continuous Attacks: {{attackCount}}\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013013.png"
   },
   {
    "id": "80013015",
@@ -482,10 +412,7 @@
    "perClass": true,
    "grade": 4,
    "weight": 4,
-   "icon": "/quanah/skills/80013015.png",
-   "before": {
-    "text": "Duration: 30 sec. Creates giant chains that travel along an arbitrary path inflicting {{d2}}% damage 12 times to up to 10 enemies.\nChain Cooldown: 0.6 sec\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013015.png"
   },
   {
    "id": "80013024",
@@ -496,22 +423,21 @@
    "perClass": true,
    "grade": 4,
    "weight": 4,
-   "icon": "/quanah/skills/80013024.png",
-   "before": {
-    "text": "Can attack for up to 5 sec. Attack by periodically throwing multiple cards forward. Damage: {{damage}}%, Max Enemies Hit: 4, Number of Attacks: {{attackCount}}.\nWhen finished, draws a card to buff all party members for 30 sec.\nPriest - Recovers 2% Max HP/MP over time.\nTree of Life - All Damage Taken: -8%. Abnormal Status Resistance: +25\nHourglass - Active Cooldowns shortened by 16% (except skills that ignore cooldown resets).\nThree Swords - Final Damage +3%.\nLuck of the Draw - Gain all card buffs simultaneously.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013024.png"
   },
   {
    "id": "80013176",
    "name": "Inspector's Stellar XI - Sirius",
    "desc": "Complete the Sirius fusion to summon Sirius as a wolf for a set duration.\nThe wolf deals damage to nearby enemies. When the fusion duration expires, the wolf will let out a howl that buffs you for a set duration.\nThe wolf is unaffected by attack reflection.",
-   "text": "MP Cost: 600, Summons Sirius as a wolf that deals {{damage}}% damage to up to 15 enemies {{attackCount}} times for 12 sec.\nIncreases Ignore Defense by 5–10% for 10 sec.\nCooldown: 180 sec.",
+   "text": "Summons Sirius as a wolf that deals {{damage}}% damage to up to 15 enemies {{attackCount}} times for 12 sec.\nIncreases Ignore Defense by 5–10% for 10 sec.\nCooldown: 180 sec.",
    "maxLevel": 10,
    "perClass": true,
    "grade": 4,
    "weight": 4,
    "icon": "/quanah/skills/80013176.png",
-   "before": {}
+   "before": {
+    "text": "MP Cost: 600, Summons Sirius as a wolf that deals {{damage}}% damage to up to 15 enemies {{attackCount}} times for 12 sec.\nIncreases Ignore Defense by 5–10% for 10 sec.\nCooldown: 180 sec."
+   }
   },
   {
    "id": "80012974",
@@ -522,10 +448,7 @@
    "perClass": true,
    "grade": 5,
    "weight": 4,
-   "icon": "/quanah/skills/80012974.png",
-   "before": {
-    "text": "Install 3 spotlights that shine on you 30 sec.\nWhile you are within the spotlight, you gain Status Resistance: +30, Final Damage: +5%\nEach spotlight deals {{damage}}% damage {{attackCount}} times against up to 15 enemies within its area.\nEach subsequent spotlight to hit the same enemy deals 75% less Final Damage.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80012974.png"
   },
   {
    "id": "80013009",
@@ -536,57 +459,63 @@
    "perClass": true,
    "grade": 5,
    "weight": 4,
-   "icon": "/quanah/skills/80013009.png",
-   "before": {
-    "text": "[Dragon Burst]\nMax Enemies Hit: 12, Damage: {{damage}}%, Number of Consecutive Attacks: {{attackCount}}, Max Attacks: 15. The effect ends immediately once all attacks have been made.\n\n[Fatal Blitz]\nDuration: ? sec, Max Enemies Hit: 8, Damage: {{d2}}%, Number of Consecutive Attacks: 12, Max Attacks: 10. The effect ends immediately once all attacks have been made.\nCooldown: 240 sec"
-   }
+   "icon": "/quanah/skills/80013009.png"
   },
   {
    "id": "80013170",
    "name": "Inspector's Wailing Heavens",
    "desc": "Akatsuki Style Secret Technique. Instantly draw your blade, unleashing a strike brilliant enough to light up the night.",
-   "text": "MP Cost: 1000\nMax Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Slashes: 25, invincible for a short period\nCooldown: 180 sec.",
+   "text": "Max Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Slashes: 25, invincible for a short period\nCooldown: 180 sec.",
    "maxLevel": 10,
    "perClass": true,
    "grade": 5,
    "weight": 4,
    "icon": "/quanah/skills/80013170.png",
-   "before": {}
+   "before": {
+    "text": "MP Cost: 1000\nMax Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Slashes: 25, invincible for a short period\nCooldown: 180 sec."
+   }
   },
   {
    "id": "80013171",
    "name": "Inspector's Hakumenkonmou Juubi",
    "desc": "The strength of your bond with Haku temporarily awakens her as a transcendental spirit.\nShikigami summon duration doesn't decrease during her awakening, and Haku makes supporting attacks at set intervals.\nHaku's final blow is activated when the skill key is pressed again while the skill is active, or when its duration ends.",
-   "text": "MP Cost: 1000, Haku Awakening Duration: 15 sec., Max Enemies Hit: 12, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Light Shockwave Max Enemies Hit: 8, Damage: {{dummyStr2}}%, Number of Attacks: 6, Finishing Blow Max Enemies Hit: 14, Damage: {{dummyStr5}}%, Number of Attacks: 6, Light Shockwaves: 24\nCooldown: 180 sec.",
+   "text": "Haku Awakening Duration: 15 sec., Max Enemies Hit: 12, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Light Shockwave Max Enemies Hit: 8, Damage: {{dummyStr2}}%, Number of Attacks: 6, Finishing Blow Max Enemies Hit: 14, Damage: {{dummyStr5}}%, Number of Attacks: 6, Light Shockwaves: 24\nCooldown: 180 sec.",
    "maxLevel": 10,
    "perClass": true,
    "grade": 5,
    "weight": 4,
    "icon": "/quanah/skills/80013171.png",
-   "before": {}
+   "before": {
+    "text": "MP Cost: 1000, Haku Awakening Duration: 15 sec., Max Enemies Hit: 12, Damage: {{damage}}%, Number of Attacks: {{attackCount}}, Light Shockwave Max Enemies Hit: 8, Damage: {{dummyStr2}}%, Number of Attacks: 6, Finishing Blow Max Enemies Hit: 14, Damage: {{dummyStr5}}%, Number of Attacks: 6, Light Shockwaves: 24\nCooldown: 180 sec."
+   }
   },
   {
    "id": "80013174",
    "name": "Inspector's Soul Art: The Opened Gate",
    "desc": "Throws open the gate of your soul, releasing the full power of Wu Shen to walk the battlefield once more. While Soul Art: The Opened Gate is active, all attacks are critical, Critical Damage increases, and Xuanshan Forms and Divine Arts are enhanced.",
-   "text": "MP Cost: 650, all attacks are critical for 20 sec, Critical Damage: +16–25%\nCooldown: 180 sec",
+   "text": "All attacks are critical for 20 sec, Critical Damage: +16–25%\nCooldown: 180 sec",
    "maxLevel": 10,
    "perClass": false,
    "grade": 5,
    "weight": 4,
-   "icon": "/quanah/skills/80013174.png"
+   "icon": "/quanah/skills/80013174.png",
+   "before": {
+    "text": "MP Cost: 650, all attacks are critical for 20 sec, Critical Damage: +16–25%\nCooldown: 180 sec"
+   }
   },
   {
    "id": "80013178",
    "name": "Inspector's Destruction of Roan",
    "desc": "Releases an explosive flash that destroys darkness, dealing continuous damage to enemies in a wide range. While casting, you are immune to knockback and debilitating status conditions. Unaffected by attack reflection.",
-   "text": "MP Cost: 450, Max Key-down Duration: 3 sec\nMax Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}\nDamage taken while the skill key is held, including attacks that deal damage in proportion to Max HP: -40%\nCooldown: 180 sec",
+   "text": "Duration: 3 sec, Max Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}\nDamage Taken (including attacks that deal damage in proportion to Max HP): -40%\nCooldown: 180 sec",
    "maxLevel": 10,
    "perClass": true,
    "grade": 5,
    "weight": 4,
    "icon": "/quanah/skills/80013178.png",
-   "before": {}
+   "before": {
+    "text": "MP Cost: 450, Max Key-down Duration: 3 sec\nMax Enemies Hit: 15, Damage: {{damage}}%, Number of Attacks: {{attackCount}}\nDamage taken while the skill key is held, including attacks that deal damage in proportion to Max HP: -40%\nCooldown: 180 sec"
+   }
   }
  ],
  "acumen": [
@@ -1240,10 +1169,7 @@
    "flavour": "Reverts everything to factory default. Just make sure to consider what you'd lose.",
    "icon": "/quanah/skills/80013257.png",
    "skillId": "80013257",
-   "note": null,
-   "before": {
-    "effect": "Upon obtaining, deletes all installed programs that you have at the time of obtaining\nIncreases Final Damage by 5% for each program deleted. (Re-activates upon obtaining it again.)"
-   }
+   "note": null
   },
   {
    "code": 16,
@@ -1387,10 +1313,7 @@
    "flavour": "If a toy is an effective weapon...is it really a toy?",
    "icon": "/quanah/skills/80013279.png",
    "skillId": "80013279",
-   "note": null,
-   "before": {
-    "effect": "Upon defeating monsters, recovers 5% of HP with a 20/40/60% chance"
-   }
+   "note": null
   },
   {
    "code": 28,
@@ -1486,10 +1409,7 @@
    "flavour": "A helpful program that catches and devours bugs. It can even use all of its power to consume errors! Debuggy disappears when full.",
    "icon": "/quanah/skills/80013288.png",
    "skillId": "80013288",
-   "note": "Invincible for 2 sec after it activates.",
-   "before": {
-    "note": null
-   }
+   "note": "Invincible for 2 sec after it activates."
   },
   {
    "code": 36,
@@ -2372,10 +2292,7 @@
    "exp": 2543025,
    "quanahExp": 72,
    "touchDamR": null,
-   "attackDamR": null,
-   "before": {
-    "exp": 1956173
-   }
+   "attackDamR": null
   },
   {
    "id": "9602787",
@@ -2386,10 +2303,7 @@
    "exp": 3814538,
    "quanahExp": 80,
    "touchDamR": null,
-   "attackDamR": null,
-   "before": {
-    "exp": 2934260
-   }
+   "attackDamR": null
   },
   {
    "id": "9602788",
@@ -2400,10 +2314,7 @@
    "exp": 4996187,
    "quanahExp": 88,
    "touchDamR": null,
-   "attackDamR": null,
-   "before": {
-    "exp": 3843221
-   }
+   "attackDamR": null
   },
   {
    "id": "9602789",
@@ -2414,13 +2325,7 @@
    "exp": 8582579,
    "quanahExp": 124,
    "touchDamR": 12,
-   "attackDamR": "12",
-   "before": {
-    "maxHP": 152139797280,
-    "exp": 7463112,
-    "touchDamR": null,
-    "attackDamR": null
-   }
+   "attackDamR": "12"
   },
   {
    "id": "9602790",
@@ -2431,13 +2336,7 @@
    "exp": 11159003,
    "quanahExp": 149,
    "touchDamR": 12,
-   "attackDamR": "11",
-   "before": {
-    "maxHP": 225136393520,
-    "exp": 9703481,
-    "touchDamR": null,
-    "attackDamR": null
-   }
+   "attackDamR": "11"
   },
   {
    "id": "9602791",
@@ -2447,13 +2346,11 @@
    "maxHP": 370127464464,
    "exp": 12873851,
    "quanahExp": 179,
-   "touchDamR": 14,
-   "attackDamR": "14",
+   "touchDamR": 12,
+   "attackDamR": "12",
    "before": {
-    "maxHP": 308439553720,
-    "exp": 11194653,
-    "touchDamR": null,
-    "attackDamR": null
+    "touchDamR": 14,
+    "attackDamR": "14"
    }
   },
   {
@@ -2464,13 +2361,11 @@
    "maxHP": 678019546360,
    "exp": 14922083,
    "quanahExp": 251,
-   "touchDamR": 15,
-   "attackDamR": "15",
+   "touchDamR": 12,
+   "attackDamR": "12",
    "before": {
-    "maxHP": 521553497200,
-    "exp": 13565530,
-    "touchDamR": null,
-    "attackDamR": null
+    "touchDamR": 15,
+    "attackDamR": "15"
    }
   },
   {
@@ -2481,13 +2376,11 @@
    "maxHP": 881425410268,
    "exp": 17483337,
    "quanahExp": 327,
-   "touchDamR": 17,
-   "attackDamR": "15",
+   "touchDamR": 12,
+   "attackDamR": "12",
    "before": {
-    "maxHP": 678019546360,
-    "exp": 15893943,
-    "touchDamR": null,
-    "attackDamR": null
+    "touchDamR": 17,
+    "attackDamR": "15"
    }
   },
   {
@@ -2498,13 +2391,11 @@
    "maxHP": 1073622197739,
    "exp": 19623486,
    "quanahExp": 426,
-   "touchDamR": 18,
-   "attackDamR": "18",
+   "touchDamR": 12,
+   "attackDamR": "12",
    "before": {
-    "maxHP": 825863229030,
-    "exp": 17839533,
-    "touchDamR": null,
-    "attackDamR": null
+    "touchDamR": 18,
+    "attackDamR": "18"
    }
   }
  ],
@@ -4988,11 +4879,10 @@
  },
  "changes": {
   "source": "hotfix",
-  "date": "2026-11-19T20:07:46.0000000Z",
+  "date": "2026-12-03T19:55:25.0285128Z",
   "counts": {
-   "programs": 3,
-   "mobs": 9,
-   "skills": 33
+   "mobs": 4,
+   "skills": 6
   }
  }
 }
