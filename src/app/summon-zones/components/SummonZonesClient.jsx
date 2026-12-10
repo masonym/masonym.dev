@@ -128,7 +128,9 @@ function Explainer({ data }) {
         You don't change cell right at the <span style={{ color: LINE_BOUNDARY }}>boundary</span>. You
         change at the <span style={{ color: LINE_TRANSITION }}>transition line</span> {bw} units past
         it ({bh} vertically), so each boundary has a line on either side, one per direction. Between
-        the two, you still count as being in the cell you came from.
+        the two, you still count as being in the cell you came from. Your whole character has to be
+        past the line, so the line below each horizontal boundary is drawn where your feet are once
+        your head clears it.
       </p>
       <p>
         That means a summon pauses at one line when you walk away and resumes at a different line when

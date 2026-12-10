@@ -9,11 +9,28 @@
  *   hidden for you and stops attacking.
  * - You change cell `band` units *past* a boundary in the direction you're moving.
  *   Within `band` of a boundary, which cell you're in depends on where you came from.
+ * - Positions here are your character's feet, but you only switch cell once your whole character
+ *   is past the transition line. Walking down, your head clears it last, so for the feet the
+ *   line is DOWN_EXTRA further down (measured in game, see DOWN_EXTRA). Walking up, the feet
+ *   clear it last, so the band is used as is. Along x the band is used as is too.
  *
  * Data: public/fieldsplit/fieldsplit.json, built by src/scripts/build-fieldsplit-data.mjs.
  */
 
 const DATA_URL = "/fieldsplit/fieldsplit.json";
+
+/**
+ * How much further than `band` your feet go past a boundary before you switch cell walking down:
+ * about a character's height, since your head has to clear the line too.
+ *
+ * Measured in Proving Fields: Advanced 2 (693108201), 2026-12-10. The boundary is at y=55, so the
+ * band alone puts the line at 183. Climbing down rope 5 (x=867, y 203-345) below the y=201
+ * platform, a Dawn ring two rows up paused with the feet at about y=253. That was read off a
+ * minimap screenshot: the player marker is centred on the feet (MapHelper.img/minimap/user, origin
+ * 5,5) and a minimap pixel is 16 map units, so it's good to about ±25.
+ * Untested: whether the upper line walking up is the bare band, and other maps and rows.
+ */
+export const DOWN_EXTRA = 70;
 
 let cache = null;
 let inflight = null;
@@ -66,8 +83,10 @@ export function geometry(m, data) {
   const [bw, bh] = data.band;
   const [l, t, r, b] = m.grid;
   const [fl, ft, fr, fb] = m.fh;
-  const x = { start: l, end: r, size: cw, band: bw, n: m.cells[0], bounds: m.xBounds };
-  const y = { start: t, end: b, size: ch, band: bh, n: m.cells[1], bounds: m.yBounds };
+  // before/after: where, measured at the feet, you switch cell when crossing a boundary
+  // towards the start (left/up) and towards the end (right/down)
+  const x = { start: l, end: r, size: cw, band: bw, before: bw, after: bw, n: m.cells[0], bounds: m.xBounds };
+  const y = { start: t, end: b, size: ch, band: bh, before: bh, after: bh + DOWN_EXTRA, n: m.cells[1], bounds: m.yBounds };
   // cells the walkable area touches; you can never be in a cell outside these
   x.walk = [cellIndex(fl, x), cellIndex(fr, x)];
   y.walk = [cellIndex(ft, y), cellIndex(fb, y)];
@@ -92,9 +111,9 @@ export function possibleCells(v, axis) {
   const left = axis.start + c * axis.size;
   const right = left + axis.size;
   // just past the left boundary: coming from the left, you haven't switched yet
-  if (c > 0 && v - left < axis.band) lo = c - 1;
+  if (c > 0 && v - left < axis.after) lo = c - 1;
   // just before the right boundary: coming from the right, you haven't switched back yet
-  if (c < axis.n - 1 && right - v <= axis.band) hi = c + 1;
+  if (c < axis.n - 1 && right - v <= axis.before) hi = c + 1;
   return [Math.max(lo, axis.walk[0]), Math.min(hi, axis.walk[1])];
 }
 
@@ -127,7 +146,7 @@ export function statusAt(g, summon, x, y) {
 // interval edges along an axis: grid edges, boundaries and transition lines
 export function edges(axis) {
   const e = new Set([axis.start, axis.end]);
-  for (const b of axis.bounds) for (const v of [b - axis.band, b, b + axis.band]) {
+  for (const b of axis.bounds) for (const v of [b - axis.before, b, b + axis.after]) {
     if (v > axis.start && v < axis.end) e.add(v);
   }
   return [...e].sort((a, b) => a - b);

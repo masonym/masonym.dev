@@ -16,6 +16,15 @@ itself:
 
 That's why a summon stops at one line and only starts again at a different one.
 
+**Your whole character has to be past the line**, not just your feet. Walking up, the feet clear
+it last, so nothing changes. Walking down it's your head, so for the feet the lower line sits
+about a character's height further down: `DOWN_EXTRA` (70) in `grid.js`. Measured in Proving
+Fields: Advanced 2 (693108201) on 2026-12-10. The band alone puts the line under the y=55 boundary
+at 183. Climbing down rope 5 (x=867), a Dawn ring two rows up paused with the feet at about y=253.
+That was read off a minimap screenshot, where the player marker is centred on the feet
+(`MapHelper.img/minimap/user`, origin 5,5), so it's good to about ±25 units. Not yet tested: the
+upper line walking up, and other maps.
+
 A map can hide a cell only when its walkable area spans **3+ cells in a row** (`canHide`).
 
 | value | current | source |

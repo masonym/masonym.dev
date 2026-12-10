@@ -440,16 +440,16 @@ function Viewer({ map, g, gridOn, hides, showSpawns, showHitboxes, bodies, safe,
         {gridOn &&
           g.x.bounds.map((b) => (
             <g key={`x${b}`}>
-              <Line x1={b - g.x.band} y1={-cy} x2={b - g.x.band} y2={h - cy} color={LINE_TRANSITION} />
-              <Line x1={b + g.x.band} y1={-cy} x2={b + g.x.band} y2={h - cy} color={LINE_TRANSITION} />
+              <Line x1={b - g.x.before} y1={-cy} x2={b - g.x.before} y2={h - cy} color={LINE_TRANSITION} />
+              <Line x1={b + g.x.after} y1={-cy} x2={b + g.x.after} y2={h - cy} color={LINE_TRANSITION} />
               <Line x1={b} y1={-cy} x2={b} y2={h - cy} color={LINE_BOUNDARY} />
             </g>
           ))}
         {gridOn &&
           g.y.bounds.map((b) => (
             <g key={`y${b}`}>
-              <Line x1={-cx} y1={b - g.y.band} x2={w - cx} y2={b - g.y.band} color={LINE_TRANSITION} />
-              <Line x1={-cx} y1={b + g.y.band} x2={w - cx} y2={b + g.y.band} color={LINE_TRANSITION} />
+              <Line x1={-cx} y1={b - g.y.before} x2={w - cx} y2={b - g.y.before} color={LINE_TRANSITION} />
+              <Line x1={-cx} y1={b + g.y.after} x2={w - cx} y2={b + g.y.after} color={LINE_TRANSITION} />
               <Line x1={-cx} y1={b} x2={w - cx} y2={b} color={LINE_BOUNDARY} />
             </g>
           ))}
