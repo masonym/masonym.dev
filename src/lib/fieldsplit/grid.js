@@ -9,10 +9,12 @@
  *   hidden for you and stops attacking.
  * - You change cell `band` units *past* a boundary in the direction you're moving.
  *   Within `band` of a boundary, which cell you're in depends on where you came from.
- * - Positions here are your character's feet, but you only switch cell once your whole character
- *   is past the transition line. Walking down, your head clears it last, so for the feet the
- *   line is DOWN_EXTRA further down (measured in game, see DOWN_EXTRA). Walking up, the feet
- *   clear it last, so the band is used as is. Along x the band is used as is too.
+ * - Positions here are your character's feet, but the game places you by a point BODY_Y above
+ *   them (about the middle of your character), so for the feet both transition lines of a
+ *   horizontal boundary sit BODY_Y lower. Along x the band is used as is. Summons are placed into
+ *   cells by their own position.
+ * - The grid box is the foothold box grown by the game's default view margins (360 above the top
+ *   platform), not the map's own VR, which can be much taller. The extractor writes it as `grid`.
  *
  * Data: public/fieldsplit/fieldsplit.json, built by src/scripts/build-fieldsplit-data.mjs.
  */
@@ -20,17 +22,22 @@
 const DATA_URL = "/fieldsplit/fieldsplit.json";
 
 /**
- * How much further than `band` your feet go past a boundary before you switch cell walking down:
- * about a character's height, since your head has to clear the line too.
+ * How far above your feet the point the game places you by is: you switch cell when that point is
+ * `band` past a boundary, so for the feet the line walking down is band + BODY_Y below the boundary
+ * and the line walking up is band - BODY_Y above it.
  *
- * Measured in Proving Fields: Advanced 2 (693108201), 2026-12-10. The boundary is at y=55, so the
- * band alone puts the line at 183. Climbing down rope 5 (x=867, y 203-345) below the y=201
- * platform, a Dawn ring two rows up paused with the feet at about y=253. That was read off a
- * minimap screenshot: the player marker is centred on the feet (MapHelper.img/minimap/user, origin
- * 5,5) and a minimap pixel is 16 map units, so it's good to about ±25.
- * Untested: whether the upper line walking up is the bare band, and other maps and rows.
+ * Measured 2026-12-12 with a Dawn ring and minimap screenshots, calibrated on the two portals
+ * (16 map units a pixel, so each reading is good to about ±16):
+ * - Intermediate 2 (693107301), ring on the y=451 ledge, boundary at -1027: paused climbing rope 1
+ *   at about -1100, resumed climbing back down at about -812.
+ * - Advanced 2 (693108201), ring on the y=-1020 platform, boundary at 156: paused climbing down
+ *   rope 6 at about 362, resumed climbing up rope 4 at about 122.
+ * Each pair is about 2 x band apart (288, 240), centred 71 and 86 below the boundary, so the band
+ * holds and the offset is about 80. Advanced 3 (693108501) agrees: a ring on the top platform
+ * stays active from the floor (y=72), which is short of the 79 + BODY_Y line.
+ * Untested: whether a summon's own cell uses the same offset (here it goes by its position).
  */
-export const DOWN_EXTRA = 70;
+export const BODY_Y = 80;
 
 let cache = null;
 let inflight = null;
@@ -86,7 +93,7 @@ export function geometry(m, data) {
   // before/after: where, measured at the feet, you switch cell when crossing a boundary
   // towards the start (left/up) and towards the end (right/down)
   const x = { start: l, end: r, size: cw, band: bw, before: bw, after: bw, n: m.cells[0], bounds: m.xBounds };
-  const y = { start: t, end: b, size: ch, band: bh, before: bh, after: bh + DOWN_EXTRA, n: m.cells[1], bounds: m.yBounds };
+  const y = { start: t, end: b, size: ch, band: bh, before: bh - BODY_Y, after: bh + BODY_Y, n: m.cells[1], bounds: m.yBounds };
   // cells the walkable area touches; you can never be in a cell outside these
   x.walk = [cellIndex(fl, x), cellIndex(fr, x)];
   y.walk = [cellIndex(ft, y), cellIndex(fb, y)];

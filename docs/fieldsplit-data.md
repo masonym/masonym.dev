@@ -4,7 +4,7 @@ Reference for `public/fieldsplit/`, the data behind the summon zone viewer.
 
 ## The mechanic
 
-The game divides each map into a grid of cells, counted from the map's top-left corner. You only
+The game divides each map into a grid of cells, counted from the top-left of the map's grid box. You only
 get updates for objects (players, mobs, summons) in the **3×3 block of cells around your own
 cell**. A placed summon outside that block is hidden for you and stops attacking.
 
@@ -16,14 +16,35 @@ itself:
 
 That's why a summon stops at one line and only starts again at a different one.
 
-**Your whole character has to be past the line**, not just your feet. Walking up, the feet clear
-it last, so nothing changes. Walking down it's your head, so for the feet the lower line sits
-about a character's height further down: `DOWN_EXTRA` (70) in `grid.js`. Measured in Proving
-Fields: Advanced 2 (693108201) on 2026-12-10. The band alone puts the line under the y=55 boundary
-at 183. Climbing down rope 5 (x=867), a Dawn ring two rows up paused with the feet at about y=253.
-That was read off a minimap screenshot, where the player marker is centred on the feet
-(`MapHelper.img/minimap/user`, origin 5,5), so it's good to about ±25 units. Not yet tested: the
-upper line walking up, and other maps.
+**Vertically, the game places you by a point about 80 above your feet** (`BODY_Y` in `grid.js`),
+about the middle of your character. Measured at the feet, both lines of a horizontal boundary sit 80
+lower: walking down you switch at `boundary + band + 80`, walking up at `boundary - band + 80`. Along x
+the band applies as is. Summons are placed into cells by their own position. Whether that position
+also uses the offset hasn't been tested.
+
+### The grid box
+
+The grid starts from the **foothold box grown by the game's default view margins**: 10 in from the
+left and right, **360 above the highest platform**, 190 below the lowest. That is the most common
+`info/VR*` box around the footholds (2,236 maps exactly 360 above the top platform, 3,016 exactly 190
+below, ~5,500 exactly 10 in on each side), so it's probably the game's default view box. The grid
+follows it even where a map sets its own taller `VR*`. Until 2026-12-12 the grid started from `VR*`.
+On most maps that is the same box or a few units off, but on some it starts hundreds of units higher.
+
+Measured 2026-12-12 with a Dawn ring, reading the player marker off minimap screenshots. The
+marker is centred on the feet (`MapHelper.img/minimap/user`, origin 5,5). Positions were calibrated
+on the two portals in shot, at 16 map units a pixel, so each reading is good to about ±16:
+
+| map | VR top vs default | ring | observed | VR grid predicted | default box + 80 predicts |
+|---|---|---|---|---|---|
+| Intermediate 2 (693107301) | 199 higher | y=451 ledge | paused climbing rope 1 at ~−1100, resumed going down at ~−812 | paused at −586, already on the −678 platform | −1076 / −819 |
+| Advanced 2 (693108201) | 101 higher | y=−1020 platform | paused down rope 6 at ~362, resumed up rope 4 at ~122 | 183 (bare band) / −73 | 364 / 107 |
+| Advanced 3 (693108501) | 227 higher | top platform (−1225) | never paused, standing on the floor (72) | paused from −148 | never paused: the floor is short of the 159 line |
+
+Each pause/resume pair is about two bands apart (288 and 240, against 256), so the band holds.
+Each pair is centred 71 and 86 below the default box's boundary; that's the 80. An earlier reading
+in Advanced 2 (2026-12-10, ~253 on rope 5, with no portal calibration) fitted the VR grid with a
+70 offset walking down only (`DOWN_EXTRA`). The calibrated retest above replaced it.
 
 A map can hide a cell only when its walkable area spans **3+ cells in a row** (`canHide`).
 
@@ -31,7 +52,8 @@ A map can hide a cell only when its walkable area spans **3+ cells in a row** (`
 |---|---|---|
 | cell | 1366×768 | JP community sheet; was 1024×576 before New Age |
 | band | 227×128 (1/6 of a cell) | same sheet |
-| origin | VR box top-left (`info/VR*`), or the foothold box when the map has no VR | matches the sheet's worked example, Hidden Lakeshore 450001260 (3×2) |
+| origin | top-left of the default box: foothold box + 10 / −360 / −10 / +190 (`origin: "auto"`) | Proving Fields tests above; also matches the sheet's worked example, Hidden Lakeshore 450001260 (3×2, VR within 19) |
+| offset | 80 above the feet, vertical only (`BODY_Y`) | Proving Fields tests above |
 
 **Confirmed on GMS (2026-11-24)** in Proving Fields: Basic 1 (693106101, 3×2): summons stopped
 and resumed exactly at the predicted transition lines. The grid isn't stored in the WZ files;
@@ -133,7 +155,7 @@ that can hide a summon.
   "generated": "2026-11-24T...",
   "cell": [1366, 768],
   "band": [227, 128],
-  "origin": "vr",
+  "origin": "auto",
   "categories": ["Arcane River", "Grandis", "Quanah", "Other"],
   "largeSplitSafe": [2, 3, 4, 5],          // largeSplit values tested and found never to hide
   "largeSplitUnsettled": [],               // maps on those values too big for the tests to settle
@@ -155,10 +177,10 @@ that can hide a summon.
       "largeSplit": 3,                         // only when the map has one
 
       // grid, minimap and spawns (every map with a minimap):
-      "grid": [-1172, -908, 2108, 237],        // [l, t, r, b] box the grid starts from (map units)
+      "grid": [-1172, -889, 2108, 237],        // [l, t, r, b] box the grid starts from (map units)
       "fh": [-1182, -529, 2118, 47],           // walkable foothold box
       "xBounds": [194, 1560],                  // vertical cell boundaries (x)
-      "yBounds": [-140],                       // horizontal cell boundaries (y)
+      "yBounds": [-121],                       // horizontal cell boundaries (y)
       "miniMap": [1172, 908, 4, 3280, 1145],   // [centerX, centerY, mag, width, height]
       "mobs": [8641013],                       // distinct monsters, most spawns first
       "spawnPts": [[-573, 47, 0]]              // [x, y, index into this map's mobs]

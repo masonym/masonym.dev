@@ -140,7 +140,8 @@ for (const m of fs.maps) {
   // hidden, people want to see the map
   const mm = m.miniMap;
   if (mm?.file && existsSync(join(SRC_DIR, mm.file))) {
-    const grid = m.origin === "vr" ? m.vr : m.fh;
+    // the extractor writes the grid box it used (origin "auto": footholds grown by the default view margins)
+    const grid = m.grid ?? (m.origin === "vr" ? m.vr : m.fh);
     // mobs: distinct monsters, most spawn points first; spawnPts index into it
     const counts = new Map();
     for (const [, , id] of m.spawnPts) counts.set(id, (counts.get(id) ?? 0) + 1);

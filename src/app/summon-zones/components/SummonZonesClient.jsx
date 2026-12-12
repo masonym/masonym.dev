@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Loader2 } from "lucide-react";
-import { loadFieldSplit } from "@/lib/fieldsplit/grid";
+import { BODY_Y, loadFieldSplit } from "@/lib/fieldsplit/grid";
 import MapList from "./MapList";
 import MapDetail from "./MapDetail";
 import { KINDS, KIND_BY_KEY, MAX_SUMMONS } from "@/lib/fieldsplit/summons";
@@ -121,16 +121,16 @@ function Explainer({ data }) {
     <section className="rounded-lg border border-primary-dim/40 bg-background-bright p-5 text-primary space-y-3">
       <h2 className="text-xl font-bold text-primary-bright">How it works</h2>
       <p>
-        Cells are {cw}×{ch}, starting from the map's top-left corner. Summons outside the 3×3 block of
-        cells around you are paused.
+        Cells are {cw}×{ch}, starting from the left edge of the map and 360 above its highest
+        platform. Summons outside the 3×3 block of cells around you are paused.
       </p>
       <p>
         You don't change cell right at the <span style={{ color: LINE_BOUNDARY }}>boundary</span>. You
         change at the <span style={{ color: LINE_TRANSITION }}>transition line</span> {bw} units past
         it ({bh} vertically), so each boundary has a line on either side, one per direction. Between
-        the two, you still count as being in the cell you came from. Your whole character has to be
-        past the line, so the line below each horizontal boundary is drawn where your feet are once
-        your head clears it.
+        the two, you still count as being in the cell you came from. Up and down, the game goes by a
+        point about {BODY_Y} above your feet, so both lines around a horizontal boundary are drawn{" "}
+        {BODY_Y} lower, where your feet are when that point crosses.
       </p>
       <p>
         That means a summon pauses at one line when you walk away and resumes at a different line when
