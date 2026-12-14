@@ -52,7 +52,6 @@ export const navigationItems = [
         name: "Classic Cash Shop",
         href: "/cash-shop/classic",
         image: "/images/classic-cash-shop.png",
-        label: "New!",
       },
       // { name: "Patch Diff", href: "/patch", image: "/images/patch-diff.png" },
       { name: "Boss Info", href: "/bosses", image: "/images/bosses.png" },
