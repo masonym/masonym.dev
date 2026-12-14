@@ -9,6 +9,7 @@
  */
 
 import { cellOf, edges, possibleCells, visibility } from "./grid.js";
+import { mirror } from "./skills.js";
 
 /**
  * What you can put on the map: your character (where you idle between loot trips) and placed
@@ -20,7 +21,13 @@ import { cellOf, edges, possibleCells, visibility } from "./grid.js";
  *   500001003 with two, 500001004 with three, ranges in DAWN_BOXES. Relative to where the ring sits
  *   (where you stood, or in the air if cast mid-jump). Rings must be 300-2500 apart (common/s and
  *   common/range, confirmed in game); up to 3 at max level (common/w2).
- * - other: any other placed summon; no range drawn.
+ * - skill: a skill from the skill list (lib/fieldsplit/skills.js): a summon, or an attack placed
+ *   where you'd stand to cast it. Only a summon that stays where it's cast can be paused
+ *   (`isPlaced`): an attack isn't left on the map, and a summon that follows you stays in your
+ *   cell. The others are there for their range.
+ *   The entry carries `skill` (the id) and `def` (its entry in the list: name, range, how many can
+ *   be down, whether it's a summon), and `flip` when it faces right: ranges are stored facing left.
+ * - other: a summon that isn't in the list; no range drawn.
  */
 export const KINDS = {
   you: { key: "y", name: "Your character", short: "You", max: 1, self: true },
@@ -32,10 +39,20 @@ export const KINDS = {
     minGap: 300,
     maxGap: 2500,
   },
+  skill: { name: "Skill", short: "Skill", max: 1 },
   other: { key: "o", name: "Other summon", short: "Summon", max: 6 },
 };
-export const KIND_BY_KEY = Object.fromEntries(Object.entries(KINDS).map(([k, v]) => [v.key, k]));
-export const MAX_SUMMONS = 8;
+export const KIND_BY_KEY = Object.fromEntries(
+  Object.entries(KINDS).flatMap(([k, v]) => (v.key ? [[v.key, k]] : [])),
+);
+export const MAX_SUMMONS = 30;
+
+/** What counts as "the same summon" for limits and numbering: the kind, or the skill's id. */
+export const typeOf = (s) => (s.kind === "skill" ? s.skill : s.kind);
+/** How many of this entry's type can be down at once. */
+export const maxOf = (s) => (s.kind === "skill" ? s.def.max : KINDS[s.kind].max);
+/** The entry's display name: the skill's for listed skills. */
+export const nameOf = (s) => (s.kind === "skill" ? s.def.name : KINDS[s.kind].name);
 
 /**
  * The range of every Dawn ring with 1, 2 and 3 rings down: summon/attack1/info/range of 500001002,
@@ -59,31 +76,49 @@ export const DAWN_BOXES = [
  */
 export const DUSK_BOX = { l: -1000, t: -1000, r: 1000, b: 800 };
 
-/** Whether this entry is a placed summon (and so can be hidden), not your character. */
-export const isPlaced = (s) => !KINDS[s.kind].self;
+/**
+ * Whether this entry is a summon left where it was cast (and so can be hidden): not your
+ * character, an attack, or a summon that follows you.
+ */
+export const isPlaced = (s) => (s.kind === "skill" ? s.def.summon && !s.def.follows : !KINDS[s.kind].self);
 
 /**
  * The attack range of each entry, or null: Dawn rings all share the range for how many of them are
- * placed, Dusk goes around your character when `dusk` is set.
+ * placed, Dusk goes around your character when `dusk` is set, listed skills have their own
+ * (mirrored when the summon faces right).
  */
 export function rangeBoxes(summons, { dusk = false } = {}) {
   const rings = summons.filter((s) => s.kind === "dawn").length;
   return summons.map((s) => {
     if (s.kind === "dawn") return DAWN_BOXES[Math.min(rings, DAWN_BOXES.length) - 1];
     if (s.kind === "you" && dusk) return DUSK_BOX;
+    if (s.kind === "skill" && s.def.box) return s.flip ? mirror(s.def.box) : s.def.box;
     return null;
   });
 }
 
-/** Display labels in placement order: "You", "Dawn 1", "Dawn 2", "Summon 1"... */
-export function labels(summons) {
+/**
+ * Each entry's number among the entries of its type, in placement order, or null when it's the only
+ * one of its type and its type is a summon that can only have one down, or an attack.
+ */
+export function ordinals(summons) {
   const totals = {};
-  for (const s of summons) totals[s.kind] = (totals[s.kind] ?? 0) + 1;
+  for (const s of summons) totals[typeOf(s)] = (totals[typeOf(s)] ?? 0) + 1;
   const seen = {};
   return summons.map((s) => {
-    seen[s.kind] = (seen[s.kind] ?? 0) + 1;
-    const k = KINDS[s.kind];
-    return totals[s.kind] > 1 || k.max > 1 ? `${k.short} ${seen[s.kind]}` : k.short;
+    const t = typeOf(s);
+    seen[t] = (seen[t] ?? 0) + 1;
+    const several = s.kind === "skill" ? s.def.summon && s.def.max > 1 : KINDS[s.kind].max > 1;
+    return totals[t] > 1 || several ? seen[t] : null;
+  });
+}
+
+/** Display labels in placement order: "You", "Dawn 1", "Dawn 2", "Summon 1", "Rock 'n Shock 1"... */
+export function labels(summons) {
+  const nth = ordinals(summons);
+  return summons.map((s, i) => {
+    const short = s.kind === "skill" ? s.def.name : KINDS[s.kind].short;
+    return nth[i] ? `${short} ${nth[i]}` : short;
   });
 }
 

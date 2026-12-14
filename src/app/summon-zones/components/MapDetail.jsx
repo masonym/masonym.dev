@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { X } from "lucide-react";
+import { ArrowLeftRight, X } from "lucide-react";
 import { cellBox, cellIndex, geometry, safeSummonCells } from "@/lib/fieldsplit/grid";
 import {
   KINDS,
@@ -11,14 +11,19 @@ import {
   coveredSpawns,
   isPlaced,
   labels as summonLabels,
+  maxOf,
+  nameOf,
+  ordinals,
   pausePlan,
   rangeBoxes,
   spacingIssues,
   statusesAt,
   summonZones,
+  typeOf,
 } from "@/lib/fieldsplit/summons";
+import { DAWN_ID } from "@/lib/fieldsplit/skills";
+import ClassPicker from "./ClassPicker";
 import {
-  DUSK_COLOR,
   KIND_COLOR,
   LINE_BOUNDARY,
   LINE_TRANSITION,
@@ -27,7 +32,7 @@ import {
   STANDING,
   STATUS,
   ZONE_FILL,
-  rangeColor,
+  entryColors,
   tint,
 } from "./colors";
 
@@ -36,13 +41,14 @@ const cellList = (cells) => cells.map((c) => `${c.c},${c.r}`).join(", ");
 const nameList = (names) =>
   names.length < 3 ? names.join(" and ") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
-export default function MapDetail({ map, data, summons: saved, onSummons, dusk, onDusk }) {
+export default function MapDetail({ map, data, summons: saved, onSummons, dusk, onDusk, jobClass, onJobClass }) {
   // largeSplit maps use a bigger grid than we can draw; the standard one is only shown on request
   const nonStandard = map.largeSplit != null;
   const [showGrid, setShowGrid] = useState(!nonStandard);
   const [showSpawns, setShowSpawns] = useState(true);
   const [showHitboxes, setShowHitboxes] = useState(true);
-  const [kind, setKind] = useState("dawn");
+  // what a click places: a kind ("you", "dawn", "other") or a listed skill's id (see typeOf)
+  const [pick, setPick] = useState("dawn");
   const [hover, setHover] = useState(null);
   // while dragging a marker, the layout lives here and goes to the URL on release
   const [draft, setDraft] = useState(null);
@@ -58,9 +64,14 @@ export default function MapDetail({ map, data, summons: saved, onSummons, dusk, 
   // so putting them first keeps the rings' numbering
   const setSummons = (next) => onSummons([...setAside, ...next]);
   const me = summons.find((s) => s.kind === "you");
+  const pickClass = (c) => {
+    onJobClass(c);
+    const common = pick in KINDS || data.skills.common.includes(pick);
+    if (!common && !data.skills.byClass.get(c)?.includes(pick)) setPick(dusk ? "you" : "dawn");
+  };
   const toggleDusk = (v) => {
     onDusk(v);
-    if (v && kind === "dawn") setKind(me ? "other" : "you");
+    if (v && pick === "dawn") setPick(me ? "other" : "you");
   };
 
   const g = useMemo(() => geometry(map, data), [map, data]);
@@ -69,6 +80,8 @@ export default function MapDetail({ map, data, summons: saved, onSummons, dusk, 
   const hides = map.status === "hides";
 
   const names = useMemo(() => summonLabels(summons), [summons]);
+  const nth = useMemo(() => ordinals(summons), [summons]);
+  const colors = useMemo(() => entryColors(summons), [summons]);
   const boxes = useMemo(() => rangeBoxes(summons, { dusk }), [summons, dusk]);
   const bodies = useMemo(() => map.mobs.map((id) => bodyBox(data.hitboxes[id])), [map, data]);
   const covered = useMemo(
@@ -90,8 +103,10 @@ export default function MapDetail({ map, data, summons: saved, onSummons, dusk, 
   // a click adds a summon of the picked kind, or when that kind is at its limit, moves the nearest
   // one of that kind there
   const place = (p) => {
-    const same = summons.flatMap((s, i) => (s.kind === kind ? [i] : []));
-    if (same.length < KINDS[kind].max && summons.length < MAX_SUMMONS) return setSummons([...summons, { kind, ...p }]);
+    const def = data.skills.skills[pick];
+    const entry = def ? { kind: "skill", skill: pick, def, flip: false, ...p } : { kind: pick, ...p };
+    const same = summons.flatMap((s, i) => (typeOf(s) === pick ? [i] : []));
+    if (same.length < maxOf(entry) && summons.length < MAX_SUMMONS) return setSummons([...summons, entry]);
     if (!same.length) return;
     const dist = (i) => Math.hypot(summons[i].x - p.x, summons[i].y - p.y);
     const k = same.reduce((a, b) => (dist(b) < dist(a) ? b : a));
@@ -122,11 +137,15 @@ export default function MapDetail({ map, data, summons: saved, onSummons, dusk, 
       <Verdict map={map} safe={safe} />
 
       <SummonPicker
+        catalog={data.skills}
+        jobClass={jobClass}
+        onJobClass={pickClass}
         summons={summons}
         names={names}
+        colors={colors}
         onSummons={setSummons}
-        kind={kind}
-        onKind={setKind}
+        pick={pick}
+        onPick={setPick}
         dusk={dusk}
         onDusk={toggleDusk}
       />
@@ -156,6 +175,8 @@ export default function MapDetail({ map, data, summons: saved, onSummons, dusk, 
         safe={safe}
         summons={summons}
         names={names}
+        nth={nth}
+        colors={colors}
         boxes={boxes}
         standing={standing}
         covered={covered}
@@ -166,7 +187,7 @@ export default function MapDetail({ map, data, summons: saved, onSummons, dusk, 
 
       <Readout g={g} gridOn={showGrid} hides={hides} hover={hover} summons={summons} names={names} />
       <LootNotes g={g} map={map} summons={summons} names={names} boxes={boxes} covered={covered} plan={plan} spacing={spacing} />
-      <Legend gridOn={showGrid} hides={hides} showHitboxes={showHitboxes} summons={summons} boxes={boxes} safe={!!safe} />
+      <Legend gridOn={showGrid} hides={hides} showHitboxes={showHitboxes} summons={summons} colors={colors} boxes={boxes} safe={!!safe} />
 
       <div className="text-sm text-primary">
         <h3 className="mb-1 font-bold text-primary-bright">Monsters</h3>
@@ -203,7 +224,7 @@ function Verdict({ map, safe }) {
  * doesn't push the map down under the cursor.
  */
 function LootNotes({ g, map, summons, names, boxes, covered, plan, spacing }) {
-  const me = summons.find((s) => !isPlaced(s));
+  const me = summons.find((s) => s.kind === "you");
   const anyRange = boxes.some(Boolean);
   if (!plan && !anyRange && !spacing.length) return null;
   const cells = (list) => `cell${list.length > 1 ? "s" : ""} ${cellList(list)}`;
@@ -263,42 +284,114 @@ function StandingCheck({ g, summons, names, me }) {
   );
 }
 
-/** Which kind of summon a click places, and the summons placed so far. Fixed height. */
-function SummonPicker({ summons, names, onSummons, kind, onKind, dusk, onDusk }) {
-  const count = (k) => summons.filter((s) => s.kind === k).length;
+/**
+ * What a click places, like a map planner: the common summons every class has, then the placed
+ * summons of the class picked (kept in the URL), then the summons placed so far.
+ */
+function SummonPicker({ catalog, jobClass, onJobClass, summons, names, colors, onSummons, pick, onPick, dusk, onDusk }) {
+  const count = (t) => summons.filter((s) => typeOf(s) === t).length;
+  // a tile's name, limit, icon and duration, for a kind or a listed skill
+  const info = (t) => {
+    if (catalog.skills[t] && t !== DAWN_ID) return catalog.skills[t];
+    const dawn = t === "dawn" ? catalog.skills[DAWN_ID] : null;
+    return { name: KINDS[t].name, max: KINDS[t].max, icon: dawn?.icon ?? null, time: dawn?.time ?? null };
+  };
+  const isAttack = (t) => catalog.skills[t] && !catalog.skills[t].summon;
+  const common = ["you", "dawn", ...catalog.common.filter((id) => id !== DAWN_ID), "other"];
+  const classSkills = catalog.byClass.get(jobClass) ?? [];
+  const classSummons = classSkills.filter((t) => !isAttack(t));
+  const classAttacks = classSkills.filter(isAttack);
+  const picked = info(pick);
+  const classNames = useMemo(() => catalog.classes.map((c) => c.name), [catalog]);
+
+  const tile = (t) => {
+    const it = info(t);
+    const n = count(t);
+    const color = KIND_COLOR[t];
+    return (
+      <button
+        key={t}
+        type="button"
+        title={it.name}
+        aria-label={it.name}
+        aria-pressed={pick === t}
+        onClick={() => onPick(t)}
+        disabled={dusk && t === "dawn"}
+        className={`relative flex items-center justify-center h-11 min-w-[2.75rem] rounded-md border px-1 disabled:opacity-40 disabled:cursor-not-allowed ${
+          pick === t ? "border-secondary bg-background ring-1 ring-secondary" : "border-primary-dim/50 enabled:hover:border-secondary"
+        }`}
+      >
+        {it.icon ? (
+          // eslint-disable-next-line @next/next/no-img-element -- 32px game icon
+          <img src={it.icon} alt="" className="w-8 h-8" draggable={false} />
+        ) : KINDS[t] ? (
+          <span className="flex items-center gap-1.5 px-1 text-sm">
+            <span className="w-2.5 h-2.5 rounded-full" style={{ background: color }} />
+            {KINDS[t].short}
+          </span>
+        ) : (
+          // a skill with no icon in the game data: its initials
+          <span className="px-1 text-sm font-bold">{it.name.match(/\b\w/g).slice(0, 2).join("")}</span>
+        )}
+        {n > 0 && (
+          <span className="absolute -top-1.5 -right-1.5 min-w-[1.1rem] rounded-full bg-secondary px-1 text-center text-[11px] leading-[1.1rem] text-background">
+            {n}
+          </span>
+        )}
+      </button>
+    );
+  };
+
   return (
-    <div className="rounded-lg border border-primary-dim/40 bg-background-bright p-4 text-primary space-y-2.5">
-      <div className="flex flex-wrap items-center gap-2">
-        <span className="text-sm font-bold text-primary-bright mr-1">Place</span>
-        {Object.entries(KINDS).map(([k, v]) => (
-          <button
-            key={k}
-            type="button"
-            aria-pressed={kind === k}
-            onClick={() => onKind(k)}
-            disabled={dusk && k === "dawn"}
-            className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-sm disabled:opacity-40 disabled:cursor-not-allowed ${
-              kind === k ? "border-secondary bg-background text-primary-bright" : "border-primary-dim/50 enabled:hover:border-secondary"
-            }`}
-          >
-            <span className="w-2.5 h-2.5 rounded-full" style={{ background: KIND_COLOR[k] }} />
-            {v.name}
-            <span className="text-primary-dim text-xs">
-              {count(k)}/{v.max}
-            </span>
-          </button>
-        ))}
+    <div className="rounded-lg border border-primary-dim/40 bg-background-bright p-4 text-primary space-y-3">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+        <div className="flex items-center gap-2">
+          <span className="font-bold text-primary-bright">Class</span>
+          <ClassPicker classes={classNames} value={jobClass} onChange={onJobClass} />
+        </div>
+        <label className="flex items-center gap-1.5 cursor-pointer select-none">
+          <input type="checkbox" checked={dusk} onChange={(e) => onDusk(e.target.checked)} />
+          Sol Janus: Dusk
+        </label>
       </div>
-      <label className="flex items-center gap-1.5 text-sm cursor-pointer select-none">
-        <input type="checkbox" checked={dusk} onChange={(e) => onDusk(e.target.checked)} />
-        Sol Janus: Dusk
-      </label>
+
+      <SkillRow title="Common">{common.map(tile)}</SkillRow>
+      {jobClass && classSummons.length > 0 && <SkillRow title={`${jobClass} summons`}>{classSummons.map(tile)}</SkillRow>}
+      {jobClass && classAttacks.length > 0 && <SkillRow title={`${jobClass} skills`}>{classAttacks.map(tile)}</SkillRow>}
+
+      <p className="text-sm">
+        Click the map to place <strong className="text-primary-bright">{picked.name}</strong>
+        <span className="text-primary-dim">
+          {" "}
+          {isAttack(pick) ? `${count(pick)} placed` : `${count(pick)}/${picked.max}`}
+          {picked.time ? ` · ${picked.time}s` : ""}
+          {picked.id && !picked.box ? " · no range" : ""}
+        </span>
+      </p>
+
       {/* always rendered at the same height, so the map doesn't move under the cursor */}
       <div className="flex flex-wrap items-center gap-2 min-h-[1.75rem]">
         {summons.map((s, i) => (
-          <span key={i} className="flex items-center gap-1.5 rounded-full border border-primary-dim/60 pl-2.5 pr-1 py-0.5 text-sm">
-            <span className="w-2 h-2 rounded-full" style={{ background: KIND_COLOR[s.kind] }} />
+          <span key={i} className="flex items-center gap-1.5 rounded-full border border-primary-dim/60 pl-2 pr-1 py-0.5 text-sm">
+            {s.kind === "skill" && s.def.icon ? (
+              // eslint-disable-next-line @next/next/no-img-element -- 32px game icon, shown small
+              <img src={s.def.icon} alt="" className="w-4 h-4" style={{ outline: `2px solid ${colors[i].marker}` }} />
+            ) : (
+              <span className="w-2 h-2 rounded-full" style={{ background: colors[i].marker }} />
+            )}
             {names[i]}
+            {s.kind === "skill" && s.def.flips && (
+              <button
+                type="button"
+                aria-label={`Face ${names[i]} ${s.flip ? "left" : "right"}`}
+                title={`Facing ${s.flip ? "right" : "left"}`}
+                aria-pressed={s.flip}
+                onClick={() => onSummons(summons.map((x, j) => (j === i ? { ...x, flip: !x.flip } : x)))}
+                className={`rounded-full p-0.5 hover:bg-background ${s.flip ? "text-secondary" : ""}`}
+              >
+                <ArrowLeftRight className="w-3.5 h-3.5" />
+              </button>
+            )}
             <button
               type="button"
               aria-label={`Remove ${names[i]}`}
@@ -319,6 +412,15 @@ function SummonPicker({ summons, names, onSummons, kind, onKind, dusk, onDusk })
   );
 }
 
+function SkillRow({ title, children }) {
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <span className="w-full text-xs font-bold uppercase tracking-wide text-primary-dim">{title}</span>
+      {children}
+    </div>
+  );
+}
+
 function Toggle({ checked, onChange, children }) {
   return (
     <label className="flex items-center gap-1.5 cursor-pointer select-none">
@@ -332,7 +434,7 @@ function Toggle({ checked, onChange, children }) {
  * The game's minimap with an SVG overlay in map units: minimap pixel = (map coord + center) /
  * 2^mag, so a viewBox of (-centerX, -centerY, width, height) lines the two up.
  */
-function Viewer({ map, g, gridOn, hides, showSpawns, showHitboxes, bodies, safe, summons, names, boxes, standing, covered, onClick, drag, onHover }) {
+function Viewer({ map, g, gridOn, hides, showSpawns, showHitboxes, bodies, safe, summons, names, nth, colors, boxes, standing, covered, onClick, drag, onHover }) {
   const svgRef = useRef(null);
   const dragging = useRef(null); // { i, moved }
   const justDragged = useRef(false);
@@ -473,8 +575,8 @@ function Viewer({ map, g, gridOn, hides, showSpawns, showHitboxes, bodies, safe,
               y={s.y + box.t}
               width={box.r - box.l}
               height={box.b - box.t}
-              fill={tint(rangeColor(s), paused ? 0.04 : 0.12)}
-              stroke={rangeColor(s)}
+              fill={tint(colors[i].range, paused ? 0.04 : 0.12)}
+              stroke={colors[i].range}
               strokeOpacity={paused ? 0.35 : 1}
               strokeWidth={1.5}
               strokeDasharray="5 4"
@@ -523,51 +625,88 @@ function Viewer({ map, g, gridOn, hides, showSpawns, showHitboxes, bodies, safe,
             );
           })}
 
-        {summons.map((s, i) => (
-          <g
-            key={`summon${i}`}
-            data-marker
-            className="cursor-grab"
-            style={{ touchAction: "none" }}
-            onPointerDown={(e) => {
-              e.preventDefault();
-              svgRef.current?.setPointerCapture(e.pointerId);
-              dragging.current = { i, moved: false };
-            }}
-          >
-            {s.kind === "you" ? (
-              <rect
-                x={s.x - 10 * unit}
-                y={s.y - 36 * unit}
-                width={20 * unit}
-                height={36 * unit}
-                rx={6 * unit}
-                fill={KIND_COLOR.you}
-                stroke="black"
-                strokeWidth={2}
-                vectorEffect="non-scaling-stroke"
-              />
-            ) : (
-              <circle cx={s.x} cy={s.y - 14 * unit} r={11 * unit} fill={KIND_COLOR[s.kind]} stroke="black" strokeWidth={2} vectorEffect="non-scaling-stroke" />
-            )}
-            {standing?.[i] && (
-              <circle
-                cx={s.x}
-                cy={s.y - 14 * unit}
-                r={17 * unit}
-                fill="none"
-                stroke={STANDING[standing[i]]}
-                strokeWidth={4}
-                vectorEffect="non-scaling-stroke"
-              />
-            )}
-            {/* a bigger invisible target, so markers are easy to grab on a phone */}
-            <circle cx={s.x} cy={s.y - 16 * unit} r={28 * unit} fill="transparent" />
-            <Label x={s.x} y={s.y - (s.kind === "you" ? 44 : 32) * unit} size={17 * unit} anchor="middle">
-              {names[i]}
-            </Label>
-          </g>
-        ))}
+        {summons.map((s, i) => {
+          // where the marker's middle sits above the summon's position
+          const mid = (s.kind === "you" ? 18 : s.kind === "skill" ? 17 : 14) * unit;
+          // a skill is told apart by its icon; only a number when there's more than one of it
+          const label = s.kind !== "skill" ? names[i] : nth[i];
+          return (
+            <g
+              key={`summon${i}`}
+              data-marker
+              className="cursor-grab"
+              style={{ touchAction: "none" }}
+              onPointerDown={(e) => {
+                e.preventDefault();
+                svgRef.current?.setPointerCapture(e.pointerId);
+                dragging.current = { i, moved: false };
+              }}
+            >
+              <title>{s.kind === "skill" ? names[i] : nameOf(s)}</title>
+              {s.kind === "you" ? (
+                <rect
+                  x={s.x - 10 * unit}
+                  y={s.y - 36 * unit}
+                  width={20 * unit}
+                  height={36 * unit}
+                  rx={6 * unit}
+                  fill={colors[i].marker}
+                  stroke="black"
+                  strokeWidth={2}
+                  vectorEffect="non-scaling-stroke"
+                />
+              ) : s.kind === "skill" ? (
+                <>
+                  <rect
+                    x={s.x - 15 * unit}
+                    y={s.y - mid - 15 * unit}
+                    width={30 * unit}
+                    height={30 * unit}
+                    rx={4 * unit}
+                    fill="black"
+                    fillOpacity={0.6}
+                    stroke={colors[i].marker}
+                    strokeWidth={2.5}
+                    // dashed when it can't be paused: an attack (where you cast it) or a summon that
+                    // follows you
+                    strokeDasharray={isPlaced(s) ? undefined : "4 3"}
+                    vectorEffect="non-scaling-stroke"
+                  />
+                  {s.def.icon && (
+                    <image
+                      href={s.def.icon}
+                      x={s.x - 13 * unit}
+                      y={s.y - mid - 13 * unit}
+                      width={26 * unit}
+                      height={26 * unit}
+                      transform={s.flip ? `translate(${2 * s.x} 0) scale(-1 1)` : undefined}
+                    />
+                  )}
+                </>
+              ) : (
+                <circle cx={s.x} cy={s.y - mid} r={11 * unit} fill={colors[i].marker} stroke="black" strokeWidth={2} vectorEffect="non-scaling-stroke" />
+              )}
+              {standing?.[i] && (
+                <circle
+                  cx={s.x}
+                  cy={s.y - mid}
+                  r={(s.kind === "skill" ? 23 : 17) * unit}
+                  fill="none"
+                  stroke={STANDING[standing[i]]}
+                  strokeWidth={4}
+                  vectorEffect="non-scaling-stroke"
+                />
+              )}
+              {/* a bigger invisible target, so markers are easy to grab on a phone */}
+              <circle cx={s.x} cy={s.y - mid} r={28 * unit} fill="transparent" />
+              {label && (
+                <Label x={s.x} y={s.y - mid - (s.kind === "you" ? 26 : s.kind === "skill" ? 22 : 18) * unit} size={17 * unit} anchor="middle">
+                  {label}
+                </Label>
+              )}
+            </g>
+          );
+        })}
       </svg>
     </div>
   );
@@ -611,7 +750,7 @@ function Readout({ g, gridOn, hides, hover, summons, names }) {
   return <p className="min-h-[1.5rem] text-sm text-primary">{text}</p>;
 }
 
-function Legend({ gridOn, hides, showHitboxes, summons, boxes, safe }) {
+function Legend({ gridOn, hides, showHitboxes, summons, colors, boxes, safe }) {
   const items = [];
   if (gridOn) {
     items.push(
@@ -622,8 +761,9 @@ function Legend({ gridOn, hides, showHitboxes, summons, boxes, safe }) {
   const ranges = new Map();
   summons.forEach((s, i) => {
     if (!boxes[i]) return;
-    if (s.kind === "you") ranges.set("dusk", { color: DUSK_COLOR, label: "Dusk range" });
-    else ranges.set(s.kind, { color: KIND_COLOR[s.kind], label: "Dawn range" });
+    const label =
+      s.kind === "you" ? "Dusk range" : s.kind === "dawn" ? "Dawn range" : `${nameOf(s)} ${s.def?.summon === false ? "hitbox" : "range"}`;
+    ranges.set(s.kind === "you" ? "dusk" : typeOf(s), { color: colors[i].range, label });
   });
   for (const r of ranges.values()) {
     items.push({ swatch: <Box fill={tint(r.color, 0.12)} border={r.color} />, label: r.label });

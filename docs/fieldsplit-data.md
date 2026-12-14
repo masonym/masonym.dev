@@ -101,7 +101,14 @@ they loot.
     235/370/100. Removing a ring on the page sizes the rest back up.
     Up to 3 rings, 300–2500 apart (`common/s`, `common/range`, confirmed in game); the page warns
     when two rings break that.
-  - **Other summon:** no range, just a position.
+  - **Class and common skills:** like a map planner, you search for your class and place its
+    summons and attacks from a palette, next to the common ones (Erda Fountain, Erda Shower).
+    Attacks are drawn with a dashed marker and never pause. Ranges come from the game data (see
+    [Skills](#skills) below), with each placed skill getting its own colour. Summon ranges are
+    stored facing left; a lopsided one has a flip toggle on its chip for a summon cast facing
+    right. Most skills allow one down at a time, so clicking again moves it; Rock 'n Shock allows
+    three.
+  - **Other summon:** no range, just a position, for anything not in the list.
 - **Sol Janus: Dusk** (500001001) is a checkbox, not a marker: it attacks around your character
   (the skill has no `summon` node; its Primal Crystals are SecondAtoms), so it never pauses. It
   can't be active alongside Dawn, so ticking it sets the Dawn rings aside (kept in the URL, shown
@@ -125,8 +132,84 @@ they loot.
   where it depends on which way you came in, red where one is paused. It's what shows the loot
   route and the band trap. Once your character is placed, each summon also gets a ring for its
   state from that spot, and a paused summon's range fades.
-- URL: `?map=<id>&summons=<kind>:<x>,<y>;...&dusk=1`, kind `y` (your character), `d` (Dawn) or `o`
-  (other); `dusk=1` when using Dusk.
+- URL: `?map=<id>&class=<class>&summons=<kind>:<x>,<y>;...&dusk=1`, kind `y` (your character), `d`
+  (Dawn), `o` (other) or a skill id, followed by `r` when it faces right (`35101012r:-600,72`);
+  `dusk=1` when using Dusk. `class` only picks which palette is shown.
+
+## Skills
+
+`public/fieldsplit/skills.json` and `public/fieldsplit/skill-icons/<id>.png`, from WzDataExtractor's
+`SummonSkillExtractor`, which dumps every skill with a `summon` node or a hitbox (`lt`/`rb`) in
+`Skill/<job>.img` (summon actions and their ranges, `common` at max level, flags, icon), plus
+VCore's class list for every 5th job skill. Classes come from the skill id (`JobData`), and for 5th
+job skills from `Etc/VCore.img/vSkill/CoreData` (4th job code + 1, or `all`).
+
+`src/scripts/build-summon-skills.mjs` decides what's placeable. Two sorts:
+
+- **Summons**: anything with a `summon` node. Range: `summon/attack1/info/range`, or the first
+  other `attack*` action's. Some have none there (Creeping Toxin, Bots 'n Tots, HEXA Rock 'n
+  Shock), and are placed with no range drawn. A summon **follows you** (`follows: true`) when
+  `summon/moveAbility` says so (Support Monkey, Sol Hecate, Lethe's Beckons). When it isn't set,
+  a `move` or `fly` action decides, unless `footholdInstallSummoned` is set (Phoenix, Bahamut,
+  Fury of the Wild). A summon that follows you stays in your cell, so the grid never pauses it.
+  Only the summons that stay where they're cast count in the zones.
+- **Attacks**: any other skill with `lt`/`rb` and a `mobCount`, `damage` or `attackCount` (so
+  not party buffs). Passive procs (`psd` with no `action`: Frailty Curse) are left out. `psd`
+  alone doesn't mean passive (Big Bang and Spirit Calibur carry it), and a missing `action` alone
+  doesn't either (hidden pieces, HEXA Qi Projection). Attacks are placed where you'd stand to cast
+  them, to plan where they land. They aren't left on the map, so they never pause and don't count
+  in the zones.
+
+Then:
+
+- **Replaced:** a skill with `changeSkill` (`changeSkill/skill`, or `changeSkill/<n>/skill`)
+  turns into its HEXA version once that's learned, so only the HEXA one is listed (Rolling Rainbow
+  becomes HEXA Rolling Rainbow; Raging Blow becomes HEXA Raging Blow).
+- **Hidden pieces:** many skills do their hitting through an `invisible` skill (Mo Xuan's HEXA
+  Xuanshan Arts, Cannon Master's HEXA Monkey Mortar, Blitz Shield's attack). A hidden skill is
+  listed when:
+  - its `info/MainSkillID_WZ2` parent hasn't been replaced (not `changeSkill`, and not the `req`
+    of a later piece or HEXA skill: Xuanshan Strike [Tian] is required by Xuanshan Cross, which is
+    required by HEXA Xuanshan Arts [Tian]); or
+  - with no parent, a visible skill still in use has the same class and base name. Base names
+    drop HEXA/SHINE, a leading Advanced/Enhanced/Mega and a trailing numeral, so Buccaneer's
+    HEXA Sea Serpent Burst counts as the proc of Sea Serpent Burst.
+  Beginner hidden skills (job codes like 0, 1000, 2000) are never listed. `HIDDEN_INCLUDE`
+  forces a few in (Fountain of Vengeance, Blitz Shield's and Solar Crest's attacks).
+  The extract's `links` table (every skill: name, invisible, psd, main, change, req) is what
+  these rules read.
+- **Classes:** VCore's list, so branch skills land on every class that has them (Blitz Shield:
+  every warrior; Phalanx Charge: Cygnus Knights and Mihile). Skills VCore lists as `all` (Erda
+  Shower, Erda Nova, Solar Crest, True Arachnid Reflection) are the common row, with Sol Janus:
+  Dawn and Erda Fountain (`EXTRA_COMMON`). HEXA versions and hidden pieces of 5th job skills sit in
+  the shared 40000/50000 pools and take the classes of the VCore skill with the same name.
+  `CLASS_OVERRIDE` covers the rest (Ghost Yaksha is Kanna's). Classes with nothing to place
+  (Iel, not in this version yet) are left out.
+- **Latest version only:** where a class has a HEXA (or Sia Astelle's SHINE) version of a skill,
+  only that one is listed. Otherwise only the latest: Advanced/Enhanced/Mega over the plain one,
+  then the highest numeral (Grim Contract III, [Shinsoku] Mist Slash IV). One entry per name, the
+  visible one first (there are six HEXA Phalanx Charge ids).
+- `EXCLUDE_NAMES` drops utility skills by base name, so their HEXA versions and hidden copies go
+  too (Robo Conversion, Warp Gate, Spiritgate, Lotus Flower, Blink Shot/Bolt anchors, Mirrored
+  Target). `EXCLUDE` drops Solar Crest's cast by id. `MAX`: summons that can have more than one
+  down (Rock 'n Shock's three). Attacks can be placed any number of times.
+
+Only skills with a hitbox or a summon are listed: Kanna's old Kishin is gone from the current data.
+
+```jsonc
+{
+  "generated": "2026-12-12T...",
+  "common": ["500001002", "400001064", "400001060", "400001008", "400001036", "400001039"],
+  "classes": [{ "name": "Mechanic", "skills": ["35141006", "35141007", "35141000"] }],  // summons first
+  "skills": {
+    // sort: summon or attack; box: [l, t, r, b] from where it sits (summon) or where you stand
+    // (attack), facing left; time: a summon's seconds at max level; max: how many can be down
+    // (1 when missing); icon: has skill-icons/<id>.png
+    "35141006": { "name": "HEXA Robo Launcher RM7", "sort": "summon", "box": [-470, -150, 0, 0], "time": 98, "icon": true },
+    "35141000": { "name": "HEXA Heavy Salvo Plus", "sort": "attack", "box": [-540, -235, 30, 65], "max": 99, "icon": true }
+  }
+}
+```
 
 ## Regenerating
 
@@ -138,6 +221,17 @@ $E --minimaps --all --min-spawns 3        # ~2 min -> output/fieldsplit/ (all ma
 
 cd /mnt/c/Users/Mason/Documents/coding_projects/masonym.dev
 npm run build-fieldsplit-data
+```
+
+Skills, for the planner's palette:
+
+```bash
+cd /mnt/c/Users/Mason/Documents/coding_projects/WzDataExtractor
+S=SummonSkillExtractor/bin/Release/net10.0-windows7.0/SummonSkillExtractor.exe   # dotnet build -c Release first if missing
+$S                                        # ~20 s -> output/summon-skills/ (summon-skills.json + icons)
+
+cd /mnt/c/Users/Mason/Documents/coding_projects/masonym.dev
+npm run build-summon-skills               # prints each class's list: check it after a patch
 ```
 
 The build script keeps maps with a name, at least 3 spawn points and a world-map region, which is

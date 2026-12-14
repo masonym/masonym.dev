@@ -7,28 +7,36 @@ import { BODY_Y, loadFieldSplit } from "@/lib/fieldsplit/grid";
 import MapList from "./MapList";
 import MapDetail from "./MapDetail";
 import { KINDS, KIND_BY_KEY, MAX_SUMMONS } from "@/lib/fieldsplit/summons";
+import { loadSkills } from "@/lib/fieldsplit/skills";
 import { LINE_BOUNDARY, LINE_TRANSITION, SAFE_SPOT, STANDING } from "./colors";
 
-// Selection lives in the URL (?map=<id>&summons=<kind>:<x>,<y>;...) so a map and summon layout
-// can be linked; kind is y (your character), d (Sol Janus: Dawn) or o (other summon). dusk=1 when
-// using Sol Janus: Dusk instead of Dawn. Written with
+// Selection lives in the URL (?map=<id>&class=<class>&summons=<kind>:<x>,<y>;...) so a map and
+// summon layout can be linked; kind is y (your character), d (Sol Janus: Dawn), o (other summon)
+// or a skill id from the skill list, with an r after it when the summon faces right
+// (35101012r:-200,150). dusk=1 when using Sol Janus: Dusk instead of Dawn. Written with
 // history.replaceState, like the Quanah calculators: it changes on every click and needs no
 // server round trip.
-function parseSummons(v) {
-  if (!v) return [];
+function parseSummons(v, skills) {
+  if (!v || !skills) return [];
   return v
     .split(";")
     .map((part) => {
       const [key, xy = ""] = part.split(":");
       const [x, y] = xy.split(",").map(Number);
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return null;
+      const id = /^(\d+)(r?)$/.exec(key);
+      if (id) {
+        const def = skills.skills[id[1]];
+        return def ? { kind: "skill", skill: id[1], def, flip: id[2] === "r" && def.flips, x, y } : null;
+      }
       const kind = KIND_BY_KEY[key];
-      return kind && Number.isFinite(x) && Number.isFinite(y) ? { kind, x, y } : null;
+      return kind ? { kind, x, y } : null;
     })
     .filter(Boolean)
     .slice(0, MAX_SUMMONS);
 }
-const formatSummons = (list) =>
-  list.map((s) => `${KINDS[s.kind].key}:${Math.round(s.x)},${Math.round(s.y)}`).join(";");
+const keyOf = (s) => (s.kind === "skill" ? `${s.skill}${s.flip ? "r" : ""}` : KINDS[s.kind].key);
+const formatSummons = (list) => list.map((s) => `${keyOf(s)}:${Math.round(s.x)},${Math.round(s.y)}`).join(";");
 
 export default function SummonZonesClient() {
   const searchParams = useSearchParams();
@@ -38,13 +46,15 @@ export default function SummonZonesClient() {
 
   const mapId = Number(searchParams.get("map")) || null;
   const summonsParam = searchParams.get("summons");
-  const summons = useMemo(() => parseSummons(summonsParam), [summonsParam]);
+  const skills = data?.skills;
+  const summons = useMemo(() => parseSummons(summonsParam, skills), [summonsParam, skills]);
   const dusk = searchParams.get("dusk") === "1";
+  const jobClass = searchParams.get("class") || "";
 
   useEffect(() => {
     let cancelled = false;
-    loadFieldSplit().then(
-      (d) => !cancelled && setData(d),
+    Promise.all([loadFieldSplit(), loadSkills()]).then(
+      ([d, sk]) => !cancelled && setData({ ...d, skills: sk }),
       (e) => !cancelled && setError(e.message),
     );
     return () => {
@@ -71,6 +81,7 @@ export default function SummonZonesClient() {
     [setParams],
   );
   const setDusk = useCallback((v) => setParams({ dusk: v ? "1" : null }), [setParams]);
+  const setJobClass = useCallback((v) => setParams({ class: v || null }), [setParams]);
 
   const map = data && mapId ? data.byId.get(mapId) : null;
 
@@ -96,7 +107,17 @@ export default function SummonZonesClient() {
             <MapList data={data} selectedId={mapId} onSelect={selectMap} />
             <div className="min-w-0">
               {map ? (
-                <MapDetail key={map.id} map={map} data={data} summons={summons} onSummons={setSummons} dusk={dusk} onDusk={setDusk} />
+                <MapDetail
+                  key={map.id}
+                  map={map}
+                  data={data}
+                  summons={summons}
+                  onSummons={setSummons}
+                  dusk={dusk}
+                  onDusk={setDusk}
+                  jobClass={jobClass}
+                  onJobClass={setJobClass}
+                />
               ) : (
                 <Explainer data={data} />
               )}

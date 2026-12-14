@@ -11,6 +11,7 @@ npm run lint                  # eslint . (flat config in eslint.config.mjs)
 npm run build-equip-data      # regenerate public/equip-data/ from the WzDataExtractor dump
 npm run build-map-data        # regenerate public/map-data/ from the WzDataExtractor dump
 npm run build-fieldsplit-data # regenerate public/fieldsplit/ from the WzDataExtractor dump
+npm run build-summon-skills   # regenerate public/fieldsplit/skills.json (summon zones skill palette)
 npm run verify-equip-tables   # data-integrity checks against public/equip-data/
 npm run verify-equip-engine   # end-to-end checks of src/lib/equip/engine.js
 ```

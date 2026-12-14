@@ -3,6 +3,8 @@
 export const LINE_BOUNDARY = "hsl(300, 75%, 62%)";
 export const LINE_TRANSITION = "hsl(185, 80%, 55%)";
 export const SPAWN = "hsl(0, 85%, 58%)";
+import { typeOf } from "@/lib/fieldsplit/summons";
+
 // markers by kind (see KINDS in lib/fieldsplit/summons.js), and Sol Janus: Dusk's range
 export const KIND_COLOR = {
   you: "hsl(330, 90%, 70%)",
@@ -10,7 +12,27 @@ export const KIND_COLOR = {
   other: "hsl(195, 90%, 70%)",
 };
 export const DUSK_COLOR = "hsl(275, 85%, 72%)";
-export const rangeColor = (s) => (s.kind === "you" ? DUSK_COLOR : KIND_COLOR[s.kind]);
+// listed skills, one per skill in the order they were first placed; hues clear of the kinds above,
+// the grid lines and the zone fills
+const SKILL_COLORS = [
+  "hsl(20, 95%, 62%)",
+  "hsl(220, 90%, 70%)",
+  "hsl(90, 75%, 55%)",
+  "hsl(160, 75%, 50%)",
+  "hsl(250, 85%, 78%)",
+  "hsl(0, 0%, 92%)",
+];
+
+/** Each entry's marker colour and range colour (Dusk's, for your character). */
+export function entryColors(summons) {
+  const order = [];
+  return summons.map((s) => {
+    if (s.kind !== "skill") return { marker: KIND_COLOR[s.kind], range: s.kind === "you" ? DUSK_COLOR : KIND_COLOR[s.kind] };
+    if (!order.includes(s.skill)) order.push(s.skill);
+    const c = SKILL_COLORS[order.indexOf(typeOf(s)) % SKILL_COLORS.length];
+    return { marker: c, range: c };
+  });
+}
 export const tint = (hsl, alpha) => hsl.replace("hsl(", "hsla(").replace(")", `, ${alpha})`);
 
 export const ZONE_FILL = {
