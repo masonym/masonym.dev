@@ -41,6 +41,9 @@ on the two portals in shot, at 16 map units a pixel, so each reading is good to 
 | Advanced 2 (693108201) | 101 higher | y=−1020 platform | paused down rope 6 at ~362, resumed up rope 4 at ~122 | 183 (bare band) / −73 | 364 / 107 |
 | Advanced 3 (693108501) | 227 higher | top platform (−1225) | never paused, standing on the floor (72) | paused from −148 | never paused: the floor is short of the 159 line |
 
+v.273 (2026-12-16) reshaped Intermediate 2 and Advanced 2 (and Basic 2): the readings above are on their
+v.272 layouts, so a retest has to be checked against the current grid, not this table.
+
 Each pause/resume pair is about two bands apart (288 and 240, against 256), so the band holds.
 Each pair is centred 71 and 86 below the default box's boundary; that's the 80. An earlier reading
 in Advanced 2 (2026-12-10, ~253 on rope 5, with no portal calibration) fitted the VR grid with a

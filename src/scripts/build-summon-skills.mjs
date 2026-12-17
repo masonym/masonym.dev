@@ -85,6 +85,13 @@ const EXCLUDE_NAMES = new Set([
 /** By id: Solar Crest's cast (400001059), whose attack is the summon 400001060. */
 const EXCLUDE = new Set(["400001059"]);
 
+/**
+ * Skills whose changeSkill only swaps them out under a condition, so they're still cast as
+ * themselves and stay listed. v.273: HEXA Divine Art: Howling Storm changes into Divine Art:
+ * Sky-Shattering Strike only while Supreme Divine Assault (the 3rd HEXA node) is active.
+ */
+const KEEP_CHANGED = new Set(["175141006"]);
+
 const src = JSON.parse(readFileSync(join(SRC_DIR, "summon-skills.json"), "utf8"));
 const byId = new Map(src.skills.map((s) => [s.id, s]));
 
@@ -145,7 +152,7 @@ const pieceParents = new Set(Object.values(links).flatMap((l) => (l.main ? [l.ma
 const superseded = new Set();
 for (const [id, l] of Object.entries(links))
   if (pieceParents.has(id) || sixth(l.name)) for (const r of l.req ?? []) if (pieceParents.has(r)) superseded.add(r);
-for (const [id, l] of Object.entries(links)) if (l.change) superseded.add(id);
+for (const [id, l] of Object.entries(links)) if (l.change && !KEEP_CHANGED.has(id)) superseded.add(id);
 
 // visible skills still in use (not replaced by a HEXA version), by class and base name: a hidden
 // skill of the same class and base name is what they fire (Blitz Shield 400001010 -> 400001011,
@@ -206,7 +213,7 @@ function sortOf(s) {
   if (!s.name.trim() || EXCLUDE.has(s.id) || EXCLUDE_NAMES.has(baseName(s.name))) return null;
   if (s.flags.invisible && !hiddenListed(s)) return null;
   // replaced by its HEXA version (changeSkill), which is listed instead
-  if (links[s.id]?.change) return null;
+  if (links[s.id]?.change && !KEEP_CHANGED.has(s.id)) return null;
   if (s.summon) return "summon";
   // an attack has a hitbox and hits monsters. Neither `psd` nor a missing action alone means
   // passive (Big Bang is psd, HEXA Qi Projection and hidden pieces have no action); a passive
