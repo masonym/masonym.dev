@@ -23,6 +23,7 @@ import {
 } from "@/lib/quanah/mapae";
 import useParamState from "./useParamState";
 import Icon from "../../components/Icon";
+import SkillOdds from "../../components/SkillOdds";
 
 const KEYS = ["mlv", "mbs", "msf", "mb", "mx", "mbank", "mod"];
 const LADDER_KEY = { level: "mlv", battlesim: "mbs" };
@@ -488,6 +489,17 @@ export default function MissionCalculator() {
           setUndo(before);
         }}
       />
+
+      <div className="space-y-2">
+        <h3 className="text-lg font-semibold text-primary-bright">
+          Dimensional Skill odds
+        </h3>
+        <p className="text-sm text-primary-dim">
+          The chance that a skill offered by a Dimensional Skill Coupon is each
+          rank, at each Dimensional grade. Your grade is highlighted.
+        </p>
+        <SkillOdds current={gradeInfo(s.score).grade} />
+      </div>
 
       <div className="space-y-4">
         <h3 className="text-lg font-semibold text-primary-bright">

@@ -140,3 +140,18 @@ export const GRADE_THRESHOLDS = [0, 5000, 10000, 17500, 25000];
 
 // Grade badges, cropped from UI/_Canvas/UIWindowGL.img/DimensionSkillMission/tier/layer:tier0-4.
 export const gradeBadge = (grade) => `/quanah/ui/mapae-grade${grade}.png`;
+
+// Dimensional Skill rank odds at each Dimensional grade: the chance that one skill offered by a
+// Dimensional Skill Coupon is each rank, out of 100,000. From the client,
+// Etc/GMSSeasonalWorldInfo.img/Level/<grade 1-5>/Grade/<0-4> (0 = Normal ... 4 = Legendary, the
+// skills' `grade` 1-5 in quanah.json), dumped from GMS v273 on 2026-12-16. Each row sums to 100,000.
+// The same nodes carry a RefreshCount of 10/20/30/40/50, which disagrees with the event notice's
+// skill refreshes (10/20/40/70/100), so it is left out.
+export const SKILL_RANKS = ["Normal", "Rare", "Epic", "Unique", "Legendary"];
+export const SKILL_RANK_ODDS = [
+  [67490, 30450, 2030, 23, 7],
+  [52600, 31400, 15700, 250, 50],
+  [49950, 29950, 14950, 5050, 100],
+  [0, 29950, 62880, 6650, 520],
+  [0, 0, 91850, 7100, 1050],
+];

@@ -5,6 +5,7 @@ import ClassSkills from "./components/ClassSkills";
 import GameText from "./components/GameText";
 import Icon from "./components/Icon";
 import ModifierIcon from "./components/ModifierIcon";
+import SkillOdds from "./components/SkillOdds";
 import SectionBrowser, { SectionMenu } from "./components/SectionBrowser";
 import Tip from "./components/Tip";
 import {
@@ -340,6 +341,11 @@ export default function QuanahPage() {
             </Section>
 
             <Section id="skills" title="Skills">
+              <p>
+                A Dimensional Skill Coupon offers skills whose rank depends on
+                your Dimensional grade. The chance for each rank:
+              </p>
+              <SkillOdds />
               <p>Damage on these skills is different for every class.</p>
               <Suspense fallback={<Note>Loading skills...</Note>}>
                 <ClassSkills
