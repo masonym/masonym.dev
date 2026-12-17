@@ -16,9 +16,23 @@ import NodeDetails from "./NodeDetails";
 const currentKey = (classKey) => `skillLevels_${classKey}`;
 const goalKey = (classKey) => `desiredSkillLevels_${classKey}`;
 
+// Node keys come from skill names, so fixing a misspelt name changes its key.
+// Levels saved under the old key are read as the new one.
+const RENAMED_KEYS = {
+  Firecracker_Fusilade: "Firecracker_Fusillade",
+  Rageborne_Daredevil: "Rageborne_Devil",
+};
+
 const readLevels = (storageKey) => {
   const saved = localStorage.getItem(storageKey);
-  return saved ? JSON.parse(saved) : {};
+  const levels = saved ? JSON.parse(saved) : {};
+  for (const [oldKey, newKey] of Object.entries(RENAMED_KEYS)) {
+    if (oldKey in levels) {
+      if (!(newKey in levels)) levels[newKey] = levels[oldKey];
+      delete levels[oldKey];
+    }
+  }
+  return levels;
 };
 
 const toSaved = (node, level) => ({

@@ -11,6 +11,10 @@
           <int32 name="main" value="5" />
           <int32 name="sub" value="100" />
         </dir>
+        <dir name="skillCore">
+          <int32 name="main" value="7" />
+          <int32 name="sub" value="140" />
+        </dir>
       </dir>
       <dir name="skill">
         <dir name="default">
@@ -70,6 +74,10 @@
             <int32 name="main" value="1" />
             <int32 name="sub" value="30" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="1" />
+            <int32 name="sub" value="21" />
+          </dir>
         </dir>
         <dir name="2">
           <dir name="origin">
@@ -79,6 +87,10 @@
           <dir name="ascent">
             <int32 name="main" value="1" />
             <int32 name="sub" value="35" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="1" />
+            <int32 name="sub" value="26" />
           </dir>
         </dir>
         <dir name="3">
@@ -90,6 +102,10 @@
             <int32 name="main" value="1" />
             <int32 name="sub" value="40" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="1" />
+            <int32 name="sub" value="30" />
+          </dir>
         </dir>
         <dir name="4">
           <dir name="origin">
@@ -99,6 +115,10 @@
           <dir name="ascent">
             <int32 name="main" value="2" />
             <int32 name="sub" value="45" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="1" />
+            <int32 name="sub" value="34" />
           </dir>
         </dir>
         <dir name="5">
@@ -110,6 +130,10 @@
             <int32 name="main" value="2" />
             <int32 name="sub" value="50" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="2" />
+            <int32 name="sub" value="38" />
+          </dir>
         </dir>
         <dir name="6">
           <dir name="origin">
@@ -119,6 +143,10 @@
           <dir name="ascent">
             <int32 name="main" value="2" />
             <int32 name="sub" value="55" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="2" />
+            <int32 name="sub" value="43" />
           </dir>
         </dir>
         <dir name="7">
@@ -130,6 +158,10 @@
             <int32 name="main" value="3" />
             <int32 name="sub" value="60" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="2" />
+            <int32 name="sub" value="47" />
+          </dir>
         </dir>
         <dir name="8">
           <dir name="origin">
@@ -139,6 +171,10 @@
           <dir name="ascent">
             <int32 name="main" value="3" />
             <int32 name="sub" value="65" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="2" />
+            <int32 name="sub" value="51" />
           </dir>
         </dir>
         <dir name="9">
@@ -150,6 +186,10 @@
             <int32 name="main" value="10" />
             <int32 name="sub" value="200" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="8" />
+            <int32 name="sub" value="142" />
+          </dir>
         </dir>
         <dir name="10">
           <dir name="origin">
@@ -159,6 +199,10 @@
           <dir name="ascent">
             <int32 name="main" value="3" />
             <int32 name="sub" value="80" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="2" />
+            <int32 name="sub" value="62" />
           </dir>
         </dir>
         <dir name="11">
@@ -170,6 +214,10 @@
             <int32 name="main" value="3" />
             <int32 name="sub" value="90" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="2" />
+            <int32 name="sub" value="69" />
+          </dir>
         </dir>
         <dir name="12">
           <dir name="origin">
@@ -179,6 +227,10 @@
           <dir name="ascent">
             <int32 name="main" value="4" />
             <int32 name="sub" value="100" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="3" />
+            <int32 name="sub" value="77" />
           </dir>
         </dir>
         <dir name="13">
@@ -190,6 +242,10 @@
             <int32 name="main" value="4" />
             <int32 name="sub" value="110" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="3" />
+            <int32 name="sub" value="83" />
+          </dir>
         </dir>
         <dir name="14">
           <dir name="origin">
@@ -199,6 +255,10 @@
           <dir name="ascent">
             <int32 name="main" value="4" />
             <int32 name="sub" value="120" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="3" />
+            <int32 name="sub" value="91" />
           </dir>
         </dir>
         <dir name="15">
@@ -210,6 +270,10 @@
             <int32 name="main" value="4" />
             <int32 name="sub" value="130" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="3" />
+            <int32 name="sub" value="98" />
+          </dir>
         </dir>
         <dir name="16">
           <dir name="origin">
@@ -219,6 +283,10 @@
           <dir name="ascent">
             <int32 name="main" value="4" />
             <int32 name="sub" value="140" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="3" />
+            <int32 name="sub" value="105" />
           </dir>
         </dir>
         <dir name="17">
@@ -230,6 +298,10 @@
             <int32 name="main" value="4" />
             <int32 name="sub" value="150" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="3" />
+            <int32 name="sub" value="112" />
+          </dir>
         </dir>
         <dir name="18">
           <dir name="origin">
@@ -239,6 +311,10 @@
           <dir name="ascent">
             <int32 name="main" value="5" />
             <int32 name="sub" value="160" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="3" />
+            <int32 name="sub" value="120" />
           </dir>
         </dir>
         <dir name="19">
@@ -250,6 +326,10 @@
             <int32 name="main" value="15" />
             <int32 name="sub" value="350" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="12" />
+            <int32 name="sub" value="252" />
+          </dir>
         </dir>
         <dir name="20">
           <dir name="origin">
@@ -259,6 +339,10 @@
           <dir name="ascent">
             <int32 name="main" value="5" />
             <int32 name="sub" value="170" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="4" />
+            <int32 name="sub" value="128" />
           </dir>
         </dir>
         <dir name="21">
@@ -270,6 +354,10 @@
             <int32 name="main" value="5" />
             <int32 name="sub" value="180" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="4" />
+            <int32 name="sub" value="136" />
+          </dir>
         </dir>
         <dir name="22">
           <dir name="origin">
@@ -279,6 +367,10 @@
           <dir name="ascent">
             <int32 name="main" value="5" />
             <int32 name="sub" value="190" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="4" />
+            <int32 name="sub" value="145" />
           </dir>
         </dir>
         <dir name="23">
@@ -290,6 +382,10 @@
             <int32 name="main" value="5" />
             <int32 name="sub" value="200" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="4" />
+            <int32 name="sub" value="152" />
+          </dir>
         </dir>
         <dir name="24">
           <dir name="origin">
@@ -299,6 +395,10 @@
           <dir name="ascent">
             <int32 name="main" value="5" />
             <int32 name="sub" value="210" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="4" />
+            <int32 name="sub" value="161" />
           </dir>
         </dir>
         <dir name="25">
@@ -310,6 +410,10 @@
             <int32 name="main" value="6" />
             <int32 name="sub" value="220" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="4" />
+            <int32 name="sub" value="168" />
+          </dir>
         </dir>
         <dir name="26">
           <dir name="origin">
@@ -319,6 +423,10 @@
           <dir name="ascent">
             <int32 name="main" value="6" />
             <int32 name="sub" value="230" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="5" />
+            <int32 name="sub" value="177" />
           </dir>
         </dir>
         <dir name="27">
@@ -330,6 +438,10 @@
             <int32 name="main" value="6" />
             <int32 name="sub" value="240" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="5" />
+            <int32 name="sub" value="184" />
+          </dir>
         </dir>
         <dir name="28">
           <dir name="origin">
@@ -340,6 +452,10 @@
             <int32 name="main" value="7" />
             <int32 name="sub" value="250" />
           </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="5" />
+            <int32 name="sub" value="193" />
+          </dir>
         </dir>
         <dir name="29">
           <dir name="origin">
@@ -349,6 +465,10 @@
           <dir name="ascent">
             <int32 name="main" value="20" />
             <int32 name="sub" value="500" />
+          </dir>
+          <dir name="skillCore">
+            <int32 name="main" value="14" />
+            <int32 name="sub" value="357" />
           </dir>
         </dir>
       </dir>

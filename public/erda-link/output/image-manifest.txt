@@ -26,6 +26,7 @@ Etc/_Canvas/ErdaLink.img/stone/18212/ultimate/500/icon
 Etc/_Canvas/ErdaLink.img/stone/18212/ultimate/501/icon
 Etc/_Canvas/ErdaLink.img/stone/18212/origin/10000/icon
 Etc/_Canvas/ErdaLink.img/stone/18212/origin/10001/icon
+Etc/_Canvas/ErdaLink.img/stone/18212/origin/10002/icon
 Etc/_Canvas/ErdaLink.img/stone/18112/rush/12/icon
 Etc/_Canvas/ErdaLink.img/stone/18112/rush/13/icon
 Etc/_Canvas/ErdaLink.img/stone/18112/rush/34/icon
@@ -38,3 +39,4 @@ Etc/_Canvas/ErdaLink.img/stone/18112/ultimate/500/icon
 Etc/_Canvas/ErdaLink.img/stone/18112/ultimate/501/icon
 Etc/_Canvas/ErdaLink.img/stone/18112/origin/10000/icon
 Etc/_Canvas/ErdaLink.img/stone/18112/origin/10001/icon
+Etc/_Canvas/ErdaLink.img/stone/18112/origin/10002/icon

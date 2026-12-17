@@ -1,6 +1,7 @@
 import {
     originUpgradeCost,
     skillUpgradeCost,
+    thirdSkillUpgradeCost,
     masteryUpgradeCost,
     enhancementUpgradeCost,
     commonUpgradeCost,
@@ -12,6 +13,7 @@ import { formatSkillPath } from '../../utils';
 const COST_TABLES = {
     origin: originUpgradeCost,
     skill: skillUpgradeCost,
+    thirdSkill: thirdSkillUpgradeCost,
     mastery: masteryUpgradeCost,
     enhancement: enhancementUpgradeCost,
     common: commonUpgradeCost,
@@ -49,6 +51,7 @@ export const getNodeGroups = (classKey, classDetails) => {
             nodes: [
                 ...makeNodes('origin', [classDetails.originSkill]),
                 ...makeNodes('skill', [classDetails.ascentSkill]),
+                ...makeNodes('thirdSkill', [classDetails.thirdSkill]),
             ],
         },
         {

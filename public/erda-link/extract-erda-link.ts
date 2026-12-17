@@ -29,7 +29,9 @@ export type CostType =
   | "half"
   | "solJanus"
   | "origin"
-  | "ascent";
+  | "ascent"
+  /** 3rd Erda Link skill node (v.273): Geis of Lugh, Stellar Remnants. */
+  | "skillCore";
 
 export interface Stone {
   id: number;

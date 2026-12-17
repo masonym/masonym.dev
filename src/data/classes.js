@@ -2,6 +2,7 @@ export const classes = {
   Hero: {
     originSkill: "Spirit Calibur",
     ascentSkill: "Ultrasonic Slash",
+    thirdSkill: "Exquisite Wrath",
     masterySkills: [
       "HEXA Raging Blow",
       "HEXA Rising Rage",
@@ -23,6 +24,7 @@ export const classes = {
   "Dark Knight": {
     originSkill: "Dead Space",
     ascentSkill: "Dark Halidom",
+    thirdSkill: "Darkness's Grace",
     masterySkills: [
       "HEXA Gungnir's Descent",
       "HEXA Dark Impale",
@@ -43,6 +45,7 @@ export const classes = {
   Paladin: {
     originSkill: "Sacred Bastion",
     ascentSkill: "Dominus Oblivion",
+    thirdSkill: "Divine Convergence",
     masterySkills: [
       "HEXA Blast",
       "HEXA Divine Judgment",
@@ -64,6 +67,7 @@ export const classes = {
   "Arch Mage (Ice, Lightning)": {
     originSkill: "Frozen Lightning",
     ascentSkill: "Parabolic Bolt",
+    thirdSkill: "Subzero Flash",
     masterySkills: [
       "HEXA Chain Lightning",
       "HEXA Frozen Orb",
@@ -85,6 +89,7 @@ export const classes = {
   "Arch Mage (Fire, Poison)": {
     originSkill: "Infernal Venom",
     ascentSkill: "Immortal Flame",
+    thirdSkill: "Infernal Wave",
     masterySkills: [
       "HEXA Flame Sweep",
       "HEXA Flame Haze",
@@ -108,6 +113,7 @@ export const classes = {
   Bishop: {
     originSkill: "Holy Advent",
     ascentSkill: "Commandment of Heaven",
+    thirdSkill: "Vow of Angels",
     masterySkills: [
       "HEXA Angel Ray",
       "HEXA Big Bang",
@@ -130,6 +136,7 @@ export const classes = {
   Pathfinder: {
     originSkill: "Forsaken Relic",
     ascentSkill: "Piercing Relic",
+    thirdSkill: "Quintessence Burst",
     masterySkills: [
       "HEXA Cardinal Burst",
       "HEXA Bountiful Burst",
@@ -154,6 +161,7 @@ export const classes = {
   Marksman: {
     originSkill: "Final Aim",
     ascentSkill: "Fatal Trigger",
+    thirdSkill: "Lethal Barrage",
     masterySkills: [
       "HEXA Snipe",
       "HEXA Piercing Arrow",
@@ -174,6 +182,7 @@ export const classes = {
   Bowmaster: {
     originSkill: "Ascendant Shadow",
     ascentSkill: "Flashpoint",
+    thirdSkill: "Eye of Aquila",
     masterySkills: [
       "HEXA Hurricane",
       "HEXA Arrow Stream",
@@ -196,6 +205,7 @@ export const classes = {
   "Dual Blade": {
     originSkill: "Karma Blade",
     ascentSkill: "Yama's Decree",
+    thirdSkill: "Whirlwind of Steel",
     masterySkills: [
       "HEXA Phantom Blow",
       "HEXA Asura's Anger",
@@ -216,6 +226,7 @@ export const classes = {
   Shadower: {
     originSkill: "Halve Cut",
     ascentSkill: "Covetous Darkness",
+    thirdSkill: "Silent Void",
     masterySkills: [
       "HEXA Assassinate",
       "HEXA Pulverize",
@@ -239,6 +250,7 @@ export const classes = {
   "Night Lord": {
     originSkill: "Life and Death",
     ascentSkill: "Deep Strike",
+    thirdSkill: "Shadow Ritual",
     masterySkills: [
       "HEXA Quad Star",
       "Enhanced HEXA Quad Star",
@@ -261,6 +273,7 @@ export const classes = {
   Cannoneer: {
     originSkill: "Super Cannon Explosion",
     ascentSkill: "Barrel of Monkeys",
+    thirdSkill: "Bombastic Bombard",
     masterySkills: [
       "HEXA Cannon Barrage",
       "HEXA Cannon Bazooka",
@@ -283,6 +296,7 @@ export const classes = {
   Buccaneer: {
     originSkill: "Unleash Neptunus",
     ascentSkill: "Haymaker",
+    thirdSkill: "Advent of Scylla",
     masterySkills: [
       "HEXA Octopunch",
       "HEXA Sea Serpent Burst",
@@ -302,7 +316,8 @@ export const classes = {
   },
   Corsair: {
     originSkill: "The Dreadnought",
-    ascentSkill: "Firecracker Fusilade",
+    ascentSkill: "Firecracker Fusillade",
+    thirdSkill: "Tern the Tide",
     masterySkills: [
       "HEXA Rapid Fire",
       "HEXA Broadside",
@@ -326,6 +341,7 @@ export const classes = {
   "Dawn Warrior": {
     originSkill: "Astral Blitz",
     ascentSkill: "Totality",
+    thirdSkill: "Celestial Cleave",
     masterySkills: [
       "HEXA Luna Divide",
       "HEXA Solar Slash",
@@ -346,6 +362,7 @@ export const classes = {
   "Thunder Breaker": {
     originSkill: "Thunder Wall Sea Wave",
     ascentSkill: "Annihilating Rush",
+    thirdSkill: "Sea Emperor Smash",
     masterySkills: [
       "HEXA Annihilate",
       "HEXA Annihilate Lightning Strike",
@@ -367,6 +384,7 @@ export const classes = {
   "Night Walker": {
     originSkill: "Silence",
     ascentSkill: "Stygian Command",
+    thirdSkill: "Umbral Throw",
     masterySkills: [
       "HEXA Quintuple Star",
       "HEXA Quintuple Star - Jet Black",
@@ -388,6 +406,7 @@ export const classes = {
   "Wind Archer": {
     originSkill: "Mistral Spring",
     ascentSkill: "Elemental Tempest",
+    thirdSkill: "Sylvan Breath",
     masterySkills: [
       "HEXA Song of Heaven",
       "HEXA Trifling Wind",
@@ -409,6 +428,7 @@ export const classes = {
   "Blaze Wizard": {
     originSkill: "Eternity",
     ascentSkill: "Flame Concerto",
+    thirdSkill: "Ignis Requiem",
     masterySkills: [
       "HEXA Orbital Flame",
       "HEXA Blazing Extinction",
@@ -428,6 +448,7 @@ export const classes = {
   Mihile: {
     originSkill: "Durendal",
     ascentSkill: "Knights Immortal",
+    thirdSkill: "Radiant Valor",
     masterySkills: [
       "HEXA Radiant Cross",
       "HEXA Radiant Cross - Assault",
@@ -450,6 +471,7 @@ export const classes = {
   Mercedes: {
     originSkill: "Unfading Glory",
     ascentSkill: "Primeval Spirits",
+    thirdSkill: "Stampede of Belit",
     masterySkills: [
       "HEXA Ishtar's Ring",
       "HEXA Wrath of Enlil",
@@ -476,6 +498,7 @@ export const classes = {
   Aran: {
     originSkill: "Endgame",
     ascentSkill: "Hailstorm Howl",
+    thirdSkill: "Maha Unleashed",
     masterySkills: [
       "HEXA Beyond Blade",
       "HEXA Finisher - Hunter's Prey",
@@ -496,6 +519,7 @@ export const classes = {
   Phantom: {
     originSkill: "Defying Fate",
     ascentSkill: "Moonlit Serenade",
+    thirdSkill: "Fleche Retour",
     masterySkills: [
       "HEXA Tempest",
       "HEXA Mille Aiguilles",
@@ -516,6 +540,7 @@ export const classes = {
   Luminous: {
     originSkill: "Harmonic Paradox",
     ascentSkill: "Lustrous Orb",
+    thirdSkill: "Absolute Gravity",
     masterySkills: [
       "HEXA Ender",
       "HEXA Reflection",
@@ -536,6 +561,7 @@ export const classes = {
   Evan: {
     originSkill: "Zodiac Burst",
     ascentSkill: "United Horizons",
+    thirdSkill: ["Dragon Soar", "Vertical Plummet", "Return Soar"],
     masterySkills: [
       "HEXA Mana Burst",
       "HEXA Thunder Circle",
@@ -565,6 +591,7 @@ export const classes = {
   Shade: {
     originSkill: "Advent of the Fox",
     ascentSkill: "Promise Unbroken",
+    thirdSkill: "Loving Downpour",
     masterySkills: [
       "HEXA Spirit Claw",
       "HEXA Fox Spirits",
@@ -585,6 +612,7 @@ export const classes = {
   "Battle Mage": {
     originSkill: "Crimson Pact",
     ascentSkill: "Duskbound Aura",
+    thirdSkill: "Mortis Edge",
     masterySkills: [
       "HEXA Condemnation",
       "HEXA Finishing Blow",
@@ -604,6 +632,7 @@ export const classes = {
   Blaster: {
     originSkill: "Final Destroyer",
     ascentSkill: "Vanguard Strike",
+    thirdSkill: "Overheat Punch",
     masterySkills: [
       "HEXA Magnum Punch",
       "HEXA Double Blast",
@@ -627,6 +656,7 @@ export const classes = {
   Mechanic: {
     originSkill: "Ground Zero",
     ascentSkill: "Mechanized Extinction",
+    thirdSkill: "Barrage Base",
     masterySkills: [
       "HEXA Heavy Salvo Plus",
       "HEXA AP Salvo Plus",
@@ -648,6 +678,7 @@ export const classes = {
   "Wild Hunter": {
     originSkill: "Synchronous Hunt",
     ascentSkill: "Gear Storm",
+    thirdSkill: "Resonance: Wild Pierce",
     masterySkills: [
       "HEXA Wild Arrow Blast: Apex",
       "HEXA Assist: Rending Swipe",
@@ -671,6 +702,7 @@ export const classes = {
   Xenon: {
     originSkill: "Artificial Evolution",
     ascentSkill: "Neoteric Snap",
+    thirdSkill: "Railgun Cannonade",
     masterySkills: [
       "HEXA Mecha Purge: Snipe",
       "HEXA Mecha Purge: Execute",
@@ -695,6 +727,7 @@ export const classes = {
   "Demon Slayer": {
     originSkill: "Nightmare",
     ascentSkill: "Amethystine Incursion",
+    thirdSkill: "Underworld Wrath",
     masterySkills: [
       "HEXA Demon Impact",
       "HEXA Demon Impact: Demon Chain",
@@ -716,7 +749,8 @@ export const classes = {
   },
   "Demon Avenger": {
     originSkill: "Requiem",
-    ascentSkill: "Rageborne Daredevil",
+    ascentSkill: "Rageborne Devil",
+    thirdSkill: "Total Carnage",
     masterySkills: [
       "HEXA Nether Shield",
       "HEXA Exceed: Execution",
@@ -737,6 +771,7 @@ export const classes = {
   "Angelic Buster": {
     originSkill: "Grand Finale",
     ascentSkill: "Surprise Encore",
+    thirdSkill: "Hearts in Harmony",
     masterySkills: [
       "HEXA Trinity",
       "HEXA Soul Seeker",
@@ -756,6 +791,7 @@ export const classes = {
   Kaiser: {
     originSkill: "Nova Triumphant",
     ascentSkill: "Pyroclastic Instinct",
+    thirdSkill: "Draconic Devastation",
     masterySkills: [
       "HEXA Gigas Wave",
       "HEXA Blade Burst",
@@ -776,6 +812,7 @@ export const classes = {
   Cadena: {
     originSkill: "Chain Arts: Grand Arsenal",
     ascentSkill: "Brutal Rampage",
+    thirdSkill: "Chain Arts: Cyclone",
     masterySkills: [
       "HEXA Chain Arts: Thrash",
       "HEXA Muscle Memory",
@@ -803,6 +840,7 @@ export const classes = {
   Kain: {
     originSkill: "Total Annihilation",
     ascentSkill: "Churning Malice",
+    thirdSkill: ["[Possess] Strike Impact", "[Execute] Phantom Requiem"],
     masterySkills: [
       "HEXA Falling Dust",
       "[Possess] HEXA Falling Dust",
@@ -835,6 +873,7 @@ export const classes = {
   Kanna: {
     originSkill: "[Divine Will] Advent of Crimson",
     ascentSkill: "[Divine Will] Final Rest",
+    thirdSkill: "Order: Fly Heavenly Arrow",
     masterySkills: [
       "HEXA Soul-Shatter Talisman: Dance",
       "HEXA Heart-Wreck Talisman",
@@ -858,6 +897,7 @@ export const classes = {
   Hayato: {
     originSkill: "Shin Quick Draw",
     ascentSkill: "Fleeting Breath",
+    thirdSkill: "Misty Echo",
     masterySkills: [
       "HEXA [Shinsoku] Mist Slash",
       "HEXA [Shinsoku] Afterimage Slash",
@@ -878,6 +918,7 @@ export const classes = {
   Adele: {
     originSkill: "Maestro",
     ascentSkill: "Einheit",
+    thirdSkill: "Aether Torrent",
     masterySkills: [
       "HEXA Cleave",
       "HEXA Magic Dispatch",
@@ -903,6 +944,7 @@ export const classes = {
   Ark: {
     originSkill: "Primordial Abyss",
     ascentSkill: "Whisper of Deepest Abyss",
+    thirdSkill: "Primal Tide",
     masterySkills: [
       "HEXA Basic Charge Drive",
       "HEXA Scarlet Charge Drive",
@@ -930,6 +972,7 @@ export const classes = {
   Illium: {
     originSkill: "Mytocrystal Expanse",
     ascentSkill: "Excidium",
+    thirdSkill: "Brilliant Wingbeat",
     masterySkills: [
       "HEXA Radiant Javelin",
       "HEXA Radiant Enchanted Javelin",
@@ -957,6 +1000,7 @@ export const classes = {
   Khali: {
     originSkill: "Hex: Sandstorm",
     ascentSkill: "Wake the Void",
+    thirdSkill: "Hex: Dune Burst",
     masterySkills: [
       "HEXA Arts: Flurry",
       "HEXA Arts: Crescentum",
@@ -981,6 +1025,7 @@ export const classes = {
   Hoyoung: {
     originSkill: "Sage: Apotheosis",
     ascentSkill: "Millennium Spirit",
+    thirdSkill: "Sage: Taotie the Peril Unleashed",
     masterySkills: [
       "HEXA Heaven: Consuming Flames",
       "HEXA Heaven: Consuming Flames (Enhanced)",
@@ -1019,6 +1064,7 @@ export const classes = {
   Lara: {
     originSkill: "Universe in Bloom",
     ascentSkill: "Cornucopia",
+    thirdSkill: "Harmonious Rhythm",
     masterySkills: [
       "HEXA Essence Sprinkle",
       "HEXA Dragon Vein Eruption",
@@ -1043,6 +1089,7 @@ export const classes = {
   Kinesis: {
     originSkill: "From Another Realm",
     ascentSkill: "Fractal Horizon",
+    thirdSkill: "Gravitation",
     jobBranchSkills: ["HEXA Afterimage of the Otherworld"],
     masterySkills: [
       "HEXA Ultimate - Metal Press",
@@ -1063,6 +1110,7 @@ export const classes = {
   Zero: {
     originSkill: "End Time",
     ascentSkill: "Bitemporis",
+    thirdSkill: "Time's Dominion",
     jobBranchSkills: ["HEXA Transcendent"],
     masterySkills: [
       "HEXA Giga Crash",
@@ -1099,6 +1147,7 @@ export const classes = {
   Lynn: {
     originSkill: "Source Flow",
     ascentSkill: "Wild Hunt",
+    thirdSkill: "Tooth and Claw",
     masterySkills: [
       "HEXA Strike",
       "HEXA Sneak Attack",
@@ -1120,6 +1169,7 @@ export const classes = {
   "Mo Xuan": {
     originSkill: "Soul Art: Jianghu Dragon",
     ascentSkill: "Soul Art: Where Destiny Falls",
+    thirdSkill: "Supreme Divine Assault",
     masterySkills: [
       "HEXA Xuanshan Arts [Tian]",
       "HEXA Xuanshan Arts [Di]",
@@ -1178,6 +1228,7 @@ export const classes = {
   Ren: {
     originSkill: "Rising Azure Dragon: Divided Heavens",
     ascentSkill: "Rising Azure Dragon: Heartbound Verse",
+    thirdSkill: "Rising Azure Dragon: Creation Asunder",
     jobBranchSkills: ["HEXA Lotus Flower"],
     masterySkills: [
       "HEXA Plum Blossom Sword: Storm",
@@ -1201,6 +1252,7 @@ export const classes = {
   Lethe: {
     originSkill: "Dominus: Eye of Eternity",
     ascentSkill: "Sovereign Everlasting",
+    thirdSkill: "Devouring Shadow",
     masterySkills: [
       "HEXA Assize",
       "HEXA Edict: Fel Storm",

@@ -3513,7 +3513,9 @@
       "passives": [],
       "connectSkills": [
         182141000,
-        182141001
+        182141001,
+        182141002,
+        182141003
       ],
       "reqForActivation": {
         "400004640": 40,
@@ -3569,6 +3571,20 @@
         182141502
       ],
       "iconOutlink": "Etc/_Canvas/ErdaLink.img/stone/18212/origin/10001/icon"
+    },
+    {
+      "id": 10002,
+      "treeId": 18212,
+      "category": "origin",
+      "name": "Stellar Remnants",
+      "desc": "Collects leftover stellar light to form a nebula strewn with stars.",
+      "maxLevel": 30,
+      "costType": "skillCore",
+      "passives": [],
+      "connectSkills": [
+        182141504
+      ],
+      "iconOutlink": "Etc/_Canvas/ErdaLink.img/stone/18212/origin/10002/icon"
     },
     {
       "id": 1,
@@ -4942,7 +4958,8 @@
       "costType": "default",
       "passives": [],
       "connectSkills": [
-        181141000
+        181141000,
+        181141509
       ],
       "reqForActivation": {
         "400004390": 40
@@ -4996,6 +5013,23 @@
         181141502
       ],
       "iconOutlink": "Etc/_Canvas/ErdaLink.img/stone/18112/origin/10001/icon"
+    },
+    {
+      "id": 10002,
+      "treeId": 18112,
+      "category": "origin",
+      "name": "Geis of Lugh",
+      "desc": "Swear a solemn oath to unlock the light's true power.",
+      "maxLevel": 30,
+      "costType": "skillCore",
+      "passives": [],
+      "connectSkills": [
+        181141504
+      ],
+      "reqForActivation": {
+        "181141000": 1
+      },
+      "iconOutlink": "Etc/_Canvas/ErdaLink.img/stone/18112/origin/10002/icon"
     }
   ],
   "costs": {
@@ -5008,6 +5042,10 @@
         "ascent": {
           "fragments": 100,
           "solErda": 5
+        },
+        "skillCore": {
+          "fragments": 140,
+          "solErda": 7
         }
       },
       "skill": {
@@ -5067,6 +5105,10 @@
           "ascent": {
             "fragments": 30,
             "solErda": 1
+          },
+          "skillCore": {
+            "fragments": 21,
+            "solErda": 1
           }
         },
         "2": {
@@ -5076,6 +5118,10 @@
           },
           "ascent": {
             "fragments": 35,
+            "solErda": 1
+          },
+          "skillCore": {
+            "fragments": 26,
             "solErda": 1
           }
         },
@@ -5087,6 +5133,10 @@
           "ascent": {
             "fragments": 40,
             "solErda": 1
+          },
+          "skillCore": {
+            "fragments": 30,
+            "solErda": 1
           }
         },
         "4": {
@@ -5097,6 +5147,10 @@
           "ascent": {
             "fragments": 45,
             "solErda": 2
+          },
+          "skillCore": {
+            "fragments": 34,
+            "solErda": 1
           }
         },
         "5": {
@@ -5106,6 +5160,10 @@
           },
           "ascent": {
             "fragments": 50,
+            "solErda": 2
+          },
+          "skillCore": {
+            "fragments": 38,
             "solErda": 2
           }
         },
@@ -5117,6 +5175,10 @@
           "ascent": {
             "fragments": 55,
             "solErda": 2
+          },
+          "skillCore": {
+            "fragments": 43,
+            "solErda": 2
           }
         },
         "7": {
@@ -5127,6 +5189,10 @@
           "ascent": {
             "fragments": 60,
             "solErda": 3
+          },
+          "skillCore": {
+            "fragments": 47,
+            "solErda": 2
           }
         },
         "8": {
@@ -5137,6 +5203,10 @@
           "ascent": {
             "fragments": 65,
             "solErda": 3
+          },
+          "skillCore": {
+            "fragments": 51,
+            "solErda": 2
           }
         },
         "9": {
@@ -5147,6 +5217,10 @@
           "ascent": {
             "fragments": 200,
             "solErda": 10
+          },
+          "skillCore": {
+            "fragments": 142,
+            "solErda": 8
           }
         },
         "10": {
@@ -5157,6 +5231,10 @@
           "ascent": {
             "fragments": 80,
             "solErda": 3
+          },
+          "skillCore": {
+            "fragments": 62,
+            "solErda": 2
           }
         },
         "11": {
@@ -5167,6 +5245,10 @@
           "ascent": {
             "fragments": 90,
             "solErda": 3
+          },
+          "skillCore": {
+            "fragments": 69,
+            "solErda": 2
           }
         },
         "12": {
@@ -5177,6 +5259,10 @@
           "ascent": {
             "fragments": 100,
             "solErda": 4
+          },
+          "skillCore": {
+            "fragments": 77,
+            "solErda": 3
           }
         },
         "13": {
@@ -5187,6 +5273,10 @@
           "ascent": {
             "fragments": 110,
             "solErda": 4
+          },
+          "skillCore": {
+            "fragments": 83,
+            "solErda": 3
           }
         },
         "14": {
@@ -5197,6 +5287,10 @@
           "ascent": {
             "fragments": 120,
             "solErda": 4
+          },
+          "skillCore": {
+            "fragments": 91,
+            "solErda": 3
           }
         },
         "15": {
@@ -5207,6 +5301,10 @@
           "ascent": {
             "fragments": 130,
             "solErda": 4
+          },
+          "skillCore": {
+            "fragments": 98,
+            "solErda": 3
           }
         },
         "16": {
@@ -5217,6 +5315,10 @@
           "ascent": {
             "fragments": 140,
             "solErda": 4
+          },
+          "skillCore": {
+            "fragments": 105,
+            "solErda": 3
           }
         },
         "17": {
@@ -5227,6 +5329,10 @@
           "ascent": {
             "fragments": 150,
             "solErda": 4
+          },
+          "skillCore": {
+            "fragments": 112,
+            "solErda": 3
           }
         },
         "18": {
@@ -5237,6 +5343,10 @@
           "ascent": {
             "fragments": 160,
             "solErda": 5
+          },
+          "skillCore": {
+            "fragments": 120,
+            "solErda": 3
           }
         },
         "19": {
@@ -5247,6 +5357,10 @@
           "ascent": {
             "fragments": 350,
             "solErda": 15
+          },
+          "skillCore": {
+            "fragments": 252,
+            "solErda": 12
           }
         },
         "20": {
@@ -5257,6 +5371,10 @@
           "ascent": {
             "fragments": 170,
             "solErda": 5
+          },
+          "skillCore": {
+            "fragments": 128,
+            "solErda": 4
           }
         },
         "21": {
@@ -5267,6 +5385,10 @@
           "ascent": {
             "fragments": 180,
             "solErda": 5
+          },
+          "skillCore": {
+            "fragments": 136,
+            "solErda": 4
           }
         },
         "22": {
@@ -5277,6 +5399,10 @@
           "ascent": {
             "fragments": 190,
             "solErda": 5
+          },
+          "skillCore": {
+            "fragments": 145,
+            "solErda": 4
           }
         },
         "23": {
@@ -5287,6 +5413,10 @@
           "ascent": {
             "fragments": 200,
             "solErda": 5
+          },
+          "skillCore": {
+            "fragments": 152,
+            "solErda": 4
           }
         },
         "24": {
@@ -5297,6 +5427,10 @@
           "ascent": {
             "fragments": 210,
             "solErda": 5
+          },
+          "skillCore": {
+            "fragments": 161,
+            "solErda": 4
           }
         },
         "25": {
@@ -5307,6 +5441,10 @@
           "ascent": {
             "fragments": 220,
             "solErda": 6
+          },
+          "skillCore": {
+            "fragments": 168,
+            "solErda": 4
           }
         },
         "26": {
@@ -5317,6 +5455,10 @@
           "ascent": {
             "fragments": 230,
             "solErda": 6
+          },
+          "skillCore": {
+            "fragments": 177,
+            "solErda": 5
           }
         },
         "27": {
@@ -5327,6 +5469,10 @@
           "ascent": {
             "fragments": 240,
             "solErda": 6
+          },
+          "skillCore": {
+            "fragments": 184,
+            "solErda": 5
           }
         },
         "28": {
@@ -5337,6 +5483,10 @@
           "ascent": {
             "fragments": 250,
             "solErda": 7
+          },
+          "skillCore": {
+            "fragments": 193,
+            "solErda": 5
           }
         },
         "29": {
@@ -5347,6 +5497,10 @@
           "ascent": {
             "fragments": 500,
             "solErda": 20
+          },
+          "skillCore": {
+            "fragments": 357,
+            "solErda": 14
           }
         }
       },

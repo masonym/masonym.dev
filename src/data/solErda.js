@@ -64,6 +64,44 @@ export const skillUpgradeCost = [
     { 30: { solErda: 20, frags: 500 } },
 ];
 
+// The 3rd HEXA Skill Node (v.273). The patch notes give no costs and the HEXA Matrix
+// keeps none client-side, so these are the Erda Link "skillCore" costs from
+// Etc/ErdaLinkSolerda.img (runeStone/activation/origin and enforcement/<lv>/origin): the
+// Erda Link board's ascent table there is identical to skillUpgradeCost above at every
+// level, so its 3rd skill node is taken to cost the same as the HEXA Matrix one.
+export const thirdSkillUpgradeCost = [
+    { 1: { solErda: 7, frags: 140 } },
+    { 2: { solErda: 1, frags: 21 } },
+    { 3: { solErda: 1, frags: 26 } },
+    { 4: { solErda: 1, frags: 30 } },
+    { 5: { solErda: 1, frags: 34 } },
+    { 6: { solErda: 2, frags: 38 } },
+    { 7: { solErda: 2, frags: 43 } },
+    { 8: { solErda: 2, frags: 47 } },
+    { 9: { solErda: 2, frags: 51 } },
+    { 10: { solErda: 8, frags: 142 } },
+    { 11: { solErda: 2, frags: 62 } },
+    { 12: { solErda: 2, frags: 69 } },
+    { 13: { solErda: 3, frags: 77 } },
+    { 14: { solErda: 3, frags: 83 } },
+    { 15: { solErda: 3, frags: 91 } },
+    { 16: { solErda: 3, frags: 98 } },
+    { 17: { solErda: 3, frags: 105 } },
+    { 18: { solErda: 3, frags: 112 } },
+    { 19: { solErda: 3, frags: 120 } },
+    { 20: { solErda: 12, frags: 252 } },
+    { 21: { solErda: 4, frags: 128 } },
+    { 22: { solErda: 4, frags: 136 } },
+    { 23: { solErda: 4, frags: 145 } },
+    { 24: { solErda: 4, frags: 152 } },
+    { 25: { solErda: 4, frags: 161 } },
+    { 26: { solErda: 4, frags: 168 } },
+    { 27: { solErda: 5, frags: 177 } },
+    { 28: { solErda: 5, frags: 184 } },
+    { 29: { solErda: 5, frags: 193 } },
+    { 30: { solErda: 14, frags: 357 } },
+];
+
 export const masteryUpgradeCost = [
     { 1: { solErda: 3, frags: 50 } },
     { 2: { solErda: 1, frags: 15 } },
